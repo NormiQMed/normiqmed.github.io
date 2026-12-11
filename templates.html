@@ -995,7 +995,7 @@ document.getElementById("orderForm").addEventListener("submit", e => {
   const company = document.getElementById("orderCompany").value.trim() || "Not specified";
   const item = currentBuyItem;
   const subj = `Template Order: ${item ? item.name : "NormiQ"}`;
-  const plain = `To: ${config.ownerEmail}\nPackage: ${item ? item.name : ""}\nPrice: ${item ? formatPrice(item.price) : ""}\nName: ${name}\nEmail: ${email}\nCompany: ${company}`;
+  const plain = `Package: ${item ? item.name : ""}\nPrice: ${item ? formatPrice(item.price) : ""}\nName: ${name}\nEmail: ${email}\nCompany: ${company}`;
   document.getElementById("buySummaryText").textContent = plain;
   document.getElementById("buyGmailLink").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(config.ownerEmail)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(plain)}`;
   document.getElementById("buyMailtoLink").href = `mailto:${config.ownerEmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(plain)}`;
@@ -1014,7 +1014,7 @@ document.getElementById("requestForm").addEventListener("submit", e => {
   const std = document.getElementById("reqStandard").value;
   const details = document.getElementById("reqDetails").value.trim();
   const subj = `Template Request (${std})`;
-  const plain = `To: ${config.ownerEmail}\nFrom: ${email}\nStandard: ${std}\nDetails:\n${details}`;
+  const plain = `From: ${email}\nStandard: ${std}\nDetails:\n${details}`;
   document.getElementById("reqSummaryText").textContent = plain;
   document.getElementById("reqGmailLink").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(config.ownerEmail)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(plain)}`;
   document.getElementById("reqMailtoLink").href = `mailto:${config.ownerEmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(plain)}`;
