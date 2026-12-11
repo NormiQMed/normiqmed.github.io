@@ -3,17 +3,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="canonical" href="https://normiqmed.com/templates.html">
-<link rel="icon" href="/favicon.ico" type="image/x-icon">
-<title>Templates | NormiQ Medtech Consulting</title>
-<link rel="stylesheet" href="assets/css/style.css">
+<title>Regulatory &amp; QMS Template Store | NormiQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0B0D;
+  --panel:#121417;
+  --raised:#16191D;
+  --text:#E8EAEC;
+  --muted:#8B9298;
+  --line:#24282D;
+  --ac:#5B8DBE;
+  --ab:#7AA9D6;
+  --ok:#3FA36C;
+  --warn:#D99B3D;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.6;
+  min-height:100vh;
+}
+a{color:inherit;}
+.mono{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+/* NAVBAR */
+nav.navbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(10,11,13,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+nav.navbar .nav-inner{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 32px;
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.logo{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--text);
+  flex-shrink:0;
+}
+.logo-mark{flex-shrink:0;transition:transform .2s ease;}
+.logo:hover .logo-mark{transform:rotate(14deg);}
+.logo-divider{width:1px;height:22px;background:var(--line);}
+.logo-text{font-weight:600;font-size:1.35rem;letter-spacing:-0.015em;}
+.logo-text .q-accent{color:var(--ab);}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.nav-link{
+  text-decoration:none;
+  color:var(--muted);
+  font-size:.88rem;
+  font-weight:500;
+  padding:8px 12px;
+  border:1px solid transparent;
+  background:none;
+  cursor:pointer;
+  font-family:inherit;
+  transition:color .15s,border-color .15s;
+}
+.nav-link:hover{color:var(--text);}
+.nav-pill{
+  border:1px solid var(--line);
+  color:var(--text);
+  padding:8px 14px;
+  font-size:.85rem;
+  font-weight:500;
+  background:var(--panel);
+  cursor:pointer;
+  font-family:inherit;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:border-color .15s,background .15s;
+}
+.nav-pill:hover{border-color:var(--ab);background:var(--raised);}
+.nav-pill .badge{
+  background:var(--ac);
+  color:#0A0B0D;
+  font-size:.72rem;
+  font-weight:700;
+  padding:1px 6px;
+  font-family:'IBM Plex Mono',monospace;
+}
+
+/* HERO */
+.s-hero{padding:64px 0 42px;}
+.kick{font-size:.76rem;color:var(--ab);margin-bottom:14px;letter-spacing:.04em;}
+.s-hero h1{
+  font-size:clamp(1.9rem,4vw,2.65rem);
+  line-height:1.14;
+  font-weight:600;
+  letter-spacing:-0.015em;
+  max-width:20ch;
+}
+.s-hero .sub{color:var(--muted);max-width:60ch;margin-top:16px;font-size:1rem;}
+.proof{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);
+  margin-top:32px;
+  background:var(--panel);
+}
+.proof div{padding:15px 18px;border-right:1px solid var(--line);font-size:.83rem;color:var(--muted);}
+.proof div:last-child{border-right:none;}
+.proof b{display:block;color:var(--text);font-weight:500;font-size:.9rem;margin-bottom:2px;}
+
+/* TOOLBAR / TABS */
+.tabs-bar{
+  position:sticky;
+  top:72px;
+  z-index:30;
+  background:rgba(10,11,13,.95);
+  backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.tabs-inner{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.tabs-list{display:flex;gap:4px;overflow-x:auto;}
+.tab{
+  background:none;
+  border:0;
+  border-bottom:2px solid transparent;
+  color:var(--muted);
+  font:500 .9rem 'Space Grotesk',sans-serif;
+  padding:16px 16px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:color .15s,border-color .15s;
+}
+.tab small{font-family:'IBM Plex Mono',monospace;font-size:.7rem;margin-left:6px;color:var(--muted);}
+.tab.on{color:var(--text);border-color:var(--ab);}
+.tab:hover{color:var(--text);}
+.search-wrap{display:flex;align-items:center;gap:8px;padding:8px 0;}
+.search-input{
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--text);
+  font-family:inherit;
+  font-size:.85rem;
+  padding:8px 12px;
+  width:230px;
+  max-width:100%;
+}
+.search-input:focus{outline:none;border-color:var(--ab);}
+
+/* CATEGORY INTRO & BUNDLES */
+.cat-intro{padding:36px 0 12px;}
+.cat-intro h2{font-size:1.55rem;font-weight:600;margin-bottom:6px;}
+.cat-intro p{color:var(--muted);max-width:72ch;font-size:.94rem;}
+.bundle{
+  border:1px solid var(--ac);
+  background:var(--panel);
+  padding:20px 24px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin:14px 0 0;
+}
+.bundle-tag{font-size:.7rem;color:var(--ab);letter-spacing:.05em;margin-bottom:4px;}
+.bundle h3{font-size:1.05rem;font-weight:600;}
+.bundle p{color:var(--muted);font-size:.88rem;margin-top:3px;}
+
+/* GRID & CARDS */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:22px 0 56px;}
+.pkg{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;transition:border-color .15s;}
+.pkg:hover{border-color:#353B42;}
+.ph{padding:22px 24px 16px;}
+.pn{font-size:.72rem;color:var(--ab);letter-spacing:.03em;}
+.pkg h3{font-size:1.14rem;margin:6px 0 8px;font-weight:600;line-height:1.3;}
+.pkg .d{color:var(--muted);font-size:.89rem;}
+.inc{background:var(--raised);border-top:1px solid var(--line);padding:16px 24px;flex-grow:1;}
+.inc h4{font-size:.69rem;color:var(--muted);margin-bottom:10px;letter-spacing:.06em;}
+.inc li{list-style:none;font-size:.85rem;padding:5px 0 5px 20px;position:relative;border-bottom:1px dashed var(--line);}
+.inc li:last-child{border:0;}
+.inc li:before{content:"";position:absolute;left:0;top:15px;width:10px;height:1px;background:var(--ab);}
+.note{font-size:.79rem;color:var(--muted);border-top:1px solid var(--line);margin-top:10px;padding-top:10px;}
+.pf{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 24px;
+  border-top:1px solid var(--line);
+  gap:12px;
+  flex-wrap:wrap;
+}
+.sprice{font-size:1.1rem;font-weight:600;font-family:'IBM Plex Mono',monospace;}
+.act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.sbtn{
+  font:500 .84rem 'Space Grotesk',sans-serif;
+  padding:9px 15px;
+  border:1px solid var(--line);
+  background:none;
+  color:var(--text);
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:border-color .15s,background .15s;
+}
+.sbtn:hover{border-color:var(--muted);}
+.spri{background:var(--ac);border-color:var(--ac);color:#0A0B0D;font-weight:600;}
+.spri:hover{background:var(--ab);border-color:var(--ab);}
+
+/* REQUEST BANNER */
+.req{
+  border:1px dashed var(--line);
+  background:var(--panel);
+  padding:28px;
+  margin-bottom:64px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.req p{color:var(--muted);font-size:.92rem;max-width:62ch;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);font-size:.85rem;}
+.footer-flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center;}
+.footer-links button{
+  background:none;border:none;color:var(--muted);cursor:pointer;font-family:inherit;font-size:.85rem;padding:0;
+}
+.footer-links button:hover{color:var(--ab);}
+
+/* MODALS & DRAWER */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);
+  z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop.open{display:flex;}
+.modal{
+  background:var(--panel);
+  border:1px solid var(--line);
+  width:100%;
+  max-width:680px;
+  max-height:90vh;
+  overflow-y:auto;
+  padding:28px;
+  position:relative;
+}
+.modal-wide{max-width:860px;}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:14px;}
+.modal-head h3{font-size:1.25rem;font-weight:600;}
+.close-btn{
+  background:none;border:1px solid var(--line);color:var(--muted);width:34px;height:34px;cursor:pointer;font-size:1.1rem;flex-shrink:0;
+}
+.close-btn:hover{color:var(--text);border-color:var(--muted);}
+.doc-preview-box{
+  background:#0D0F12;
+  border:1px solid var(--line);
+  padding:18px;
+  margin:16px 0;
+  font-size:.84rem;
+}
+.doc-preview-header{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;border:1px solid var(--line);padding:10px 12px;margin-bottom:12px;background:var(--raised);font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--ab);
+}
+.form-field{margin-bottom:14px;}
+.form-field label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px;}
+.form-field input,.form-field textarea,.form-field select{
+  width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--line);color:var(--text);font-family:inherit;font-size:.9rem;
+}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{outline:none;border-color:var(--ab);}
+.setup-row{
+  display:grid;grid-template-columns:1.3fr .6fr 1.4fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);
+}
+.setup-row input{padding:8px 10px;background:var(--bg);border:1px solid var(--line);color:var(--text);font-size:.84rem;width:100%;}
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:150;background:var(--raised);border:1px solid var(--ok);
+  color:var(--text);padding:12px 18px;font-size:.88rem;display:none;max-width:340px;
+}
+.toast.show{display:block;}
+.empty-msg{border:1px dashed var(--line);padding:36px;text-align:center;color:var(--muted);margin:24px 0;}
+
+@media(max-width:860px){
+  .proof{grid-template-columns:repeat(2,1fr);}
+  .proof div{border-bottom:1px solid var(--line);}
+  .grid{grid-template-columns:1fr;}
+  .setup-row{grid-template-columns:1fr;}
+}
+@media(max-width:560px){
+  .wrap,.tabs-inner,nav.navbar .nav-inner{padding:0 18px;}
+  .proof{grid-template-columns:1fr;}
+  .search-input{width:100%;}
+}
+</style>
 </head>
 <body>
 
 <nav class="navbar">
-  <div class="container">
-    <a href="index.html" class="logo">
-      <svg class="logo-mark" width="30" height="30" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" width="28" height="28" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="17" cy="17" r="13.5" stroke="#7AA9D6" stroke-width="1.6"/>
         <line x1="17" y1="1.5" x2="17" y2="8" stroke="#7AA9D6" stroke-width="1.6"/>
         <circle cx="17" cy="17" r="2.6" fill="#7AA9D6"/>
@@ -21,160 +334,648 @@
       <span class="logo-divider"></span>
       <span class="logo-text">Normi<span class="q-accent">Q</span></span>
     </a>
-    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
-    <ul class="nav-links">
-      <li><a href="services.html">Services</a></li>
-      <li><a href="templates.html">Templates</a></li>
-      <li><a href="approach.html">Approach</a></li>
-      <li><a href="resources.html">Resources</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html" class="nav-cta">Book Consultation</a></li>
-    </ul>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="services.html">Services</a>
-    <a href="templates.html">Templates</a>
-    <a href="approach.html">Approach</a>
-    <a href="resources.html">Resources</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Book Consultation</a>
+    <div class="nav-actions">
+      <button type="button" class="nav-link" id="openRequestNavBtn">Request Template</button>
+      <button type="button" class="nav-pill" id="openOwnerSetupBtn">Owner Setup</button>
+      <button type="button" class="nav-pill" id="openCartBtn">Saved <span class="badge" id="cartCount">0</span></button>
+    </div>
   </div>
 </nav>
 
-<section class="page-hero">
-  <div class="container page-hero-content">
-    <div class="hero-kicker mono">READY-TO-USE DOCUMENTATION</div>
-    <h1>Regulatory &amp; quality system templates.</h1>
-    <p class="section-intro">Structured, audit-ready templates built from the same framework used in client engagements — for teams that need a documented starting point rather than a blank page.</p>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-
-    <div class="template-group">
-      <div class="template-group-head">
-        <h3>QMS Architecture</h3>
-        <span class="mono">ISO 13485 / MDSAP</span>
-      </div>
-      <div class="template-row">
-        <div>
-          <h4>QMS Procedure Set — Core</h4>
-          <p>Quality manual, document control, and CAPA procedures aligned to ISO 13485 clause structure.</p>
-        </div>
-        <div class="template-price">$—</div>
-        <a href="#" class="template-buy">Buy</a>
-      </div>
-      <div class="template-row">
-        <div>
-          <h4>Internal Audit Program Kit</h4>
-          <p>Audit schedule, checklist, and finding-tracking templates for inspection-readiness cycles.</p>
-        </div>
-        <div class="template-price">$—</div>
-        <a href="#" class="template-buy">Buy</a>
+<div id="top">
+  <header class="s-hero">
+    <div class="wrap">
+      <div class="kick mono">TEMPLATES · EDITABLE WORD DOCUMENTS (.DOCX)</div>
+      <h1>Controlled-document templates, built to be audited.</h1>
+      <p class="sub">Each package is a complete set: the procedure, the forms and the records that go with it, mapped to the clause or annex it answers to.</p>
+      <div class="proof">
+        <div><b>Editable .docx</b>Every document, yours to adapt</div>
+        <div><b>Built around the standard</b>ISO 13485, QMSR, MDR &amp; IEC 62304</div>
+        <div><b>Preview before buying</b>Contents list and sample structure</div>
+        <div><b>Instant secure delivery</b>Checkout via encrypted payment link</div>
       </div>
     </div>
+  </header>
 
-    <div class="template-group">
-      <div class="template-group-head">
-        <h3>Digital &amp; AI Alignment</h3>
-        <span class="mono">ISO 42001 / SaMD</span>
+  <div class="tabs-bar">
+    <div class="tabs-inner">
+      <div class="tabs-list" id="tabs"></div>
+      <div class="search-wrap">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search templates or standards...">
       </div>
-      <div class="template-row">
-        <div>
-          <h4>AI/SaMD Risk &amp; Change Control Pack</h4>
-          <p>Algorithm change protocol, model risk log, and governance structure templates.</p>
-        </div>
-        <div class="template-price">$—</div>
-        <a href="#" class="template-buy">Buy</a>
-      </div>
-    </div>
-
-    <div class="template-group">
-      <div class="template-group-head">
-        <h3>Market Authorization</h3>
-        <span class="mono">EU MDR / FDA / CDSCO</span>
-      </div>
-      <div class="template-row">
-        <div>
-          <h4>GSPR Mapping Matrix</h4>
-          <p>Essential requirements traceability matrix, structured for EU MDR technical documentation.</p>
-        </div>
-        <div class="template-price">$—</div>
-        <a href="#" class="template-buy">Buy</a>
-      </div>
-      <div class="template-row">
-        <div>
-          <h4>Post-Market Surveillance Plan</h4>
-          <p>PMS and PMCF planning templates with vigilance-integration structure.</p>
-        </div>
-        <div class="template-price">$—</div>
-        <a href="#" class="template-buy">Buy</a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="final-cta">
-  <div class="container">
-    <h2>Need something built for your exact context?</h2>
-    <p>Templates are a starting point. A product, classification, or market mix that needs a tailored system calls for an engagement instead of a download.</p>
-    <div class="final-cta-buttons">
-      <a href="contact.html" class="btn btn-primary">Request an assessment</a>
     </div>
   </div>
-</section>
+
+  <main class="wrap" id="main"></main>
+</div>
 
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-section">
-        <a href="index.html" class="logo">
-          <svg class="logo-mark" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="17" cy="17" r="13.5" stroke="#7AA9D6" stroke-width="1.6"/>
-            <line x1="17" y1="1.5" x2="17" y2="8" stroke="#7AA9D6" stroke-width="1.6"/>
-            <circle cx="17" cy="17" r="2.6" fill="#7AA9D6"/>
-          </svg>
-          <span class="logo-divider"></span>
-          <span class="logo-text">Normi<span class="q-accent">Q</span></span>
-        </a>
-        <p style="margin-top:18px; max-width:32ch;">Independent regulatory and quality systems practice for medical device manufacturers.</p>
-      </div>
-      <div class="footer-section">
-        <h4>Services</h4>
-        <a href="services.html">QMS Architecture</a>
-        <a href="services.html">Digital &amp; AI Alignment</a>
-        <a href="services.html">Market Authorization</a>
-      </div>
-      <div class="footer-section">
-        <h4>Company</h4>
-        <a href="about.html">About</a>
-        <a href="approach.html">Approach</a>
-        <a href="resources.html">Resources</a>
-      </div>
-      <div class="footer-section">
-        <h4>Contact</h4>
-        <p>regulatory@normiqmed.com</p>
-      </div>
+  <div class="wrap footer-flex">
+    <div>&copy; 2026 NormiQ MedTech Consulting · regulatory@normiqmed.com</div>
+    <div class="footer-links">
+      <button type="button" id="footerSetupBtn">Configure Prices &amp; Payment Links</button>
+      <button type="button" id="footerRequestBtn">Request a Template</button>
     </div>
-    <div class="footer-bottom">&copy; 2026 NormiQ MedTech Consulting. All rights reserved.</div>
   </div>
 </footer>
 
+<!-- PREVIEW MODAL -->
+<div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="kick mono" id="pvTag" style="margin-bottom:4px;"></div>
+        <h3 id="pvTitle"></h3>
+      </div>
+      <button type="button" class="close-btn" data-close="previewModal">&times;</button>
+    </div>
+    <p id="pvDesc" style="color:var(--muted);font-size:.92rem;"></p>
+    <div class="doc-preview-box">
+      <div class="doc-preview-header">
+        <div>DOC ID: NQ-SOP-XXX</div>
+        <div>FORMAT: EDITABLE .DOCX</div>
+        <div>REVISION: 01 · AUDIT-READY</div>
+        <div>LICENCE: SINGLE ORGANISATION</div>
+      </div>
+      <div style="font-size:.78rem;color:var(--ab);margin-bottom:8px;" class="mono">PACKAGE CONTENTS</div>
+      <ul id="pvList" style="padding-left:18px;color:var(--text);font-size:.87rem;line-height:1.7;"></ul>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;">
+      <div class="sprice" id="pvPrice"></div>
+      <div class="act">
+        <button type="button" class="sbtn" id="pvSaveBtn">Save for Later</button>
+        <button type="button" class="sbtn spri" id="pvBuyBtn">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT / ORDER INQUIRY MODAL -->
+<div class="modal-backdrop" id="buyModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="kick mono" style="margin-bottom:4px;">ORDER &amp; DELIVERY</div>
+        <h3 id="buyTitle"></h3>
+      </div>
+      <button type="button" class="close-btn" data-close="buyModal">&times;</button>
+    </div>
+    <p id="buyMsg" style="color:var(--muted);font-size:.9rem;margin-bottom:16px;"></p>
+    <form id="orderForm">
+      <div class="form-field">
+        <label for="orderName">Your Name</label>
+        <input id="orderName" type="text" required placeholder="e.g., Dr. Ananya Rao">
+      </div>
+      <div class="form-field">
+        <label for="orderEmail">Work Email (for invoice &amp; download link)</label>
+        <input id="orderEmail" type="email" required placeholder="you@company.com">
+      </div>
+      <div class="form-field">
+        <label for="orderCompany">Company / Device Name (optional)</label>
+        <input id="orderCompany" type="text" placeholder="MedTech Pvt Ltd">
+      </div>
+      <button type="submit" class="sbtn spri" style="width:100%;padding:12px;">Send Order Request</button>
+    </form>
+  </div>
+</div>
+
+<!-- REQUEST A TEMPLATE MODAL -->
+<div class="modal-backdrop" id="requestModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="kick mono" style="margin-bottom:4px;">CUSTOM CATALOGUE REQUEST</div>
+        <h3>Request a Template</h3>
+      </div>
+      <button type="button" class="close-btn" data-close="requestModal">&times;</button>
+    </div>
+    <form id="requestForm">
+      <div class="form-field">
+        <label for="reqEmail">Your Email</label>
+        <input id="reqEmail" type="email" required placeholder="you@company.com">
+      </div>
+      <div class="form-field">
+        <label for="reqStandard">Applicable Standard / Regulation</label>
+        <select id="reqStandard">
+          <option>ISO 13485 / FDA QMSR</option>
+          <option>EU MDR (2017/745)</option>
+          <option>IEC 62304 / SaMD / AI</option>
+          <option>MDSAP</option>
+          <option>IQ / OQ / PQ Validation</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="reqDetails">Document or SOP Needed</label>
+        <textarea id="reqDetails" rows="3" required placeholder="Describe the SOP, form, or technical file section you need..."></textarea>
+      </div>
+      <button type="submit" class="sbtn spri" style="width:100%;padding:12px;">Submit Request</button>
+    </form>
+  </div>
+</div>
+
+<!-- SAVED ITEMS MODAL -->
+<div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="kick mono" style="margin-bottom:4px;">SHORTLIST</div>
+        <h3>Saved Templates</h3>
+      </div>
+      <button type="button" class="close-btn" data-close="cartModal">&times;</button>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+</div>
+
+<!-- OWNER SETUP MODAL (NO-CODE PRICE & PAYMENT LINK EDITOR) -->
+<div class="modal-backdrop" id="setupModal" role="dialog" aria-modal="true">
+  <div class="modal modal-wide">
+    <div class="modal-head">
+      <div>
+        <div class="kick mono" style="margin-bottom:4px;">OWNER SETUP · NO CODING NEEDED</div>
+        <h3>Set Prices &amp; Payment Links</h3>
+      </div>
+      <button type="button" class="close-btn" data-close="setupModal">&times;</button>
+    </div>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:16px;">
+      Paste your checkout URLs from Lemon Squeezy, Stripe Payment Links, Gumroad, or Razorpay below. Then click <b>Save Changes</b> to test, or <b>Download Ready-to-Deploy index.html</b> to drag-and-drop onto Netlify or Cloudflare Pages.
+    </p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
+      <div class="form-field" style="flex:1;min-width:160px;margin:0;">
+        <label for="currencySelect">Currency Symbol</label>
+        <select id="currencySelect">
+          <option value="$">$ (USD)</option>
+          <option value="€">€ (EUR)</option>
+          <option value="₹">₹ (INR)</option>
+          <option value="£">£ (GBP)</option>
+        </select>
+      </div>
+      <div class="form-field" style="flex:2;min-width:220px;margin:0;">
+        <label for="ownerEmailInput">Contact Email for Order Inquiries</label>
+        <input id="ownerEmailInput" type="email" value="regulatory@normiqmed.com">
+      </div>
+    </div>
+    <div id="setupList" style="max-height:330px;overflow-y:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0;"></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;">
+      <button type="button" class="sbtn" id="resetSetupBtn">Reset Defaults</button>
+      <div class="act">
+        <button type="button" class="sbtn" id="saveSetupBtn">Save &amp; Preview</button>
+        <button type="button" class="sbtn spri" id="exportHtmlBtn">Download index.html</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    mobileMenu.classList.toggle('active');
-  });
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      mobileMenu.classList.remove('active');
+const DEFAULT_CATALOG = [
+  {
+    k: "QMS",
+    tag: "ISO 13485 · FDA QMSR · MDSAP",
+    t: "Quality management system",
+    p: "Procedure-and-records packages. The six core packages follow ISO 13485. Since 2 February 2026 the FDA's QMSR incorporates ISO 13485:2016, so the core set serves the US too. QMSR and MDSAP add the market-specific layer on top.",
+    bundles: [
+      { id: "bundle-qms-core", name: "Complete QMS Set", desc: "All six core ISO 13485 / QMSR packages.", price: "499", url: "" },
+      { id: "bundle-qms-mdsap", name: "Complete QMS Set + MDSAP", desc: "Core set plus the MDSAP package for Australia, Brazil, Canada, Japan and the US.", price: "699", url: "" }
+    ],
+    items: [
+      { id: "qms-audit", name: "Internal Audit Package", sub: "Core", desc: "Schedule, programme, checklists and reporting for a full audit cycle.", docs: ["Internal audit procedure","Annual audit schedule","Audit plan and checklist","Audit report","Nonconformity and follow-up log","Auditor competence record"], price: "99", url: "" },
+      { id: "qms-capa", name: "CAPA, Complaints & Nonconformity", sub: "Core", desc: "Handling from intake to effectiveness check, in one connected system.", docs: ["CAPA procedure and form","Complaint handling procedure","Complaint investigation form","Nonconforming product procedure","NCR and disposition form","Effectiveness verification record"], price: "119", url: "" },
+      { id: "qms-doc", name: "Document, Record, Management & HR", sub: "Core", desc: "The controls the rest of the system rests on.", docs: ["Document control procedure","Record control procedure","Management review procedure and minutes","Training and competence procedure","Training matrix","Job descriptions"], price: "99", url: "" },
+      { id: "qms-design", name: "Design & Development", sub: "Core", desc: "Design controls from planning through transfer.", docs: ["Design and development procedure","Design plan","Design inputs and outputs record","Design review, verification and validation records","Design transfer checklist","Design change control"], price: "129", url: "" },
+      { id: "qms-purchasing", name: "Purchasing & Supplier Control", sub: "Core", desc: "Qualify, approve and monitor suppliers.", docs: ["Purchasing procedure","Supplier evaluation form","Approved supplier list","Supplier audit checklist","Quality agreement","Supplier re-evaluation record"], price: "99", url: "" },
+      { id: "qms-reporting", name: "Regulatory Reporting, Advisory Notices & Data Analysis", sub: "Core", desc: "Vigilance, field safety actions and the data analysis that feeds them.", docs: ["Reporting to authorities procedure","Advisory notice procedure","Field safety notice template","Data analysis procedure","Trend analysis template","Management review data pack"], price: "109", url: "" },
+      { id: "qms-fda-qmsr", name: "FDA QMSR Package", sub: "Add-on · United States", desc: "The US layer on top of the core set: what 21 CFR 820 adds to ISO 13485.", docs: ["QMSR mapping to the core procedures","Medical device reporting procedure (21 CFR 803)","Corrections and removals procedure (21 CFR 806)","UDI procedure (21 CFR 830)","Labeling and packaging control addendum","FDA inspection readiness checklist"], note: "FDA now reviews internal audit, supplier audit and management review records, so the checklist covers them.", price: "149", url: "" },
+      { id: "qms-mdsap", name: "MDSAP Package", sub: "Add-on · 5 markets", desc: "One audit for Australia, Brazil, Canada, Japan and the US. Priced separately from the core set.", docs: ["MDSAP programme procedure","Regulatory requirements monitoring procedure","Marketing authorization and facility registration procedure","Country requirements matrix (AU, BR, CA, JP, US)","Adverse event and advisory notice reporting: country timelines","MDSAP audit checklist by process"], note: "Brazil's requirement is RDC 665/2022. You choose which markets apply to your devices.", price: "249", url: "" }
+    ]
+  },
+  {
+    k: "EU MDR",
+    tag: "ANNEX I · II · III · XIV",
+    t: "EU MDR technical documentation",
+    p: "The technical file by section, as a Notified Body reads it.",
+    bundles: [
+      { id: "bundle-mdr", name: "Complete Technical File Set", desc: "All four EU MDR packages.", price: "549", url: "" }
+    ],
+    items: [
+      { id: "mdr-risk", name: "Risk Management Package", sub: "ISO 14971 · Annex I", desc: "From policy to report, with one FMEA table covering design and process.", docs: ["Risk management policy","Risk management plan","FMEA table (design and process)","Benefit-risk analysis","Risk management report"], price: "149", url: "" },
+      { id: "mdr-cer", name: "Clinical Evaluation Package", sub: "MDR Art. 61 · Annex XIV", desc: "The clinical evaluation, including the literature search.", docs: ["Clinical Evaluation Plan (CEP)","Literature Search Protocol (LSP)","Literature Search Report (LSR)","Clinical Evaluation Report (CER)"], price: "199", url: "" },
+      { id: "mdr-pms", name: "Post-Market Surveillance Package", sub: "MDR Art. 83–86 · Annex III", desc: "The PMS system documents and the periodic reports.", docs: ["PMS plan","PMS report (PMSR)","Periodic Safety Update Report (PSUR)","PMCF plan","PMCF evaluation report"], note: "Class I devices prepare a PMSR. Class IIa, IIb and III prepare a PSUR (MDCG 2022-21).", price: "179", url: "" },
+      { id: "mdr-guide", name: "Device Description & Technical File Guide", sub: "MDR Annex II §1", desc: "The front of the file, plus a guide on drafting the technical file.", docs: ["Device description and specification","Intended purpose and indications","Technical file drafting guide"], price: "99", url: "" }
+    ]
+  },
+  {
+    k: "SaMD",
+    tag: "IEC 62304 · IEC 81001-5-1 · FDA cybersecurity",
+    t: "Software as a medical device",
+    p: "Software lifecycle, cybersecurity and test documentation.",
+    bundles: [
+      { id: "bundle-samd", name: "Complete SaMD Package", desc: "Lifecycle, cybersecurity and test documents together.", price: "399", url: "" }
+    ],
+    items: [
+      { id: "samd-dev", name: "Software Development Package", sub: "IEC 62304", desc: "Procedure and plan for the software lifecycle.", docs: ["Software development procedure","Software development plan","Design and development plan","Configuration management plan"], price: "149", url: "" },
+      { id: "samd-cyber", name: "Cybersecurity Package", sub: "IEC 81001-5-1 · FDA premarket guidance", desc: "The documents regulators now expect for connected software.", docs: ["Cybersecurity plan","Threat model","Cybersecurity risk assessment","Software bill of materials (SBOM) template"], note: "FDA updated its premarket cybersecurity guidance on 3 February 2026.", price: "169", url: "" },
+      { id: "samd-test", name: "Software Test Package", sub: "IEC 62304", desc: "Protocols and reports for unit and system level.", docs: ["Unit test protocol","System test protocol","Test report","Traceability matrix"], price: "129", url: "" }
+    ]
+  },
+  {
+    k: "Validation",
+    tag: "IQ · OQ · PQ",
+    t: "Validation",
+    p: "Qualification protocols and reports.",
+    bundles: [],
+    items: [
+      { id: "val-iqoqpq", name: "IQ / OQ / PQ Package", sub: "Process and equipment", desc: "Installation, operational and performance qualification.", docs: ["Validation master plan","IQ protocol and report","OQ protocol and report","PQ protocol and report"], price: "149", url: "" }
+    ]
+  },
+  {
+    k: "Misc",
+    tag: "SOPS · FORMS",
+    t: "Miscellaneous",
+    p: "Standalone SOPs and forms that sit outside the packages.",
+    bundles: [],
+    items: [
+      { id: "misc-more", name: "Standalone SOPs & Forms", sub: "Added over time", desc: "Individual SOPs and templates added here as they are written.", docs: ["Individual SOPs","Standalone forms","Checklists"], price: "49", url: "" }
+    ]
+  }
+];
+
+const DEFAULT_CONFIG = { currency: "$", ownerEmail: "regulatory@normiqmed.com", overrides: {} };
+let config = loadConfig();
+let activeTab = 0;
+let searchQuery = "";
+let savedIds = loadSaved();
+let currentPreviewId = null;
+let currentBuyItem = null;
+
+function loadConfig(){
+  try {
+    const raw = localStorage.getItem("normiq_store_cfg_v1");
+    return raw ? Object.assign({}, DEFAULT_CONFIG, JSON.parse(raw)) : JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+  } catch(e){
+    return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+  }
+}
+function saveConfig(){
+  try { localStorage.setItem("normiq_store_cfg_v1", JSON.stringify(config)); } catch(e){}
+}
+function loadSaved(){
+  try {
+    const raw = localStorage.getItem("normiq_store_saved_v1");
+    return raw ? JSON.parse(raw) : [];
+  } catch(e){
+    return [];
+  }
+}
+function persistSaved(){
+  try { localStorage.setItem("normiq_store_saved_v1", JSON.stringify(savedIds)); } catch(e){}
+}
+
+function getEffectiveItem(item){
+  const ov = (config.overrides && config.overrides[item.id]) || {};
+  return {
+    id: item.id,
+    name: item.name,
+    sub: item.sub || "Bundle",
+    desc: item.desc,
+    docs: item.docs || [],
+    note: item.note || "",
+    price: ov.price !== undefined ? ov.price : item.price,
+    url: ov.url !== undefined ? ov.url : item.url
+  };
+}
+
+function findItemById(id){
+  for(const cat of DEFAULT_CATALOG){
+    for(const b of cat.bundles){
+      if(b.id === id) return getEffectiveItem(b);
+    }
+    for(const it of cat.items){
+      if(it.id === id) return getEffectiveItem(it);
+    }
+  }
+  return null;
+}
+
+function formatPrice(p){
+  if(!p || String(p).trim() === "") return config.currency + "&mdash;";
+  return config.currency + String(p).trim();
+}
+
+function showToast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function openModal(id){ document.getElementById(id).classList.add("open"); }
+function closeModal(id){ document.getElementById(id).classList.remove("open"); }
+
+function render(){
+  document.getElementById("cartCount").textContent = String(savedIds.length);
+  const tabsEl = document.getElementById("tabs");
+  tabsEl.innerHTML = DEFAULT_CATALOG.map((cat, idx) =>
+    `<button type="button" class="tab ${idx === activeTab && !searchQuery ? "on" : ""}" data-tab="${idx}">${cat.k}<small>${cat.items.length}</small></button>`
+  ).join("");
+
+  const mainEl = document.getElementById("main");
+  const q = searchQuery.trim().toLowerCase();
+
+  if(q){
+    const matches = [];
+    DEFAULT_CATALOG.forEach(cat => {
+      cat.items.forEach((it, idx) => {
+        const eff = getEffectiveItem(it);
+        const hay = (eff.name + " " + eff.sub + " " + eff.desc + " " + eff.docs.join(" ")).toLowerCase();
+        if(hay.includes(q)) matches.push({ item: eff, idx, cat: cat.k });
+      });
     });
+    mainEl.innerHTML = `
+      <div class="cat-intro">
+        <div class="kick mono">SEARCH RESULTS</div>
+        <h2>${matches.length} matching package${matches.length === 1 ? "" : "s"}</h2>
+        <p>Showing matches for "${q.replace(/</g, "&lt;")}" across all categories.</p>
+      </div>
+      ${matches.length ? `<div class="grid">${matches.map(m => renderCard(m.item, m.idx, m.cat)).join("")}</div>` : `<div class="empty-msg">No templates matched your search. Clear the search box or request a custom template below.</div>`}
+      ${renderRequestBanner()}
+    `;
+    return;
+  }
+
+  const cat = DEFAULT_CATALOG[activeTab];
+  const bundlesHtml = cat.bundles.map(b => {
+    const eb = getEffectiveItem(b);
+    return `
+      <div class="bundle">
+        <div>
+          <div class="bundle-tag mono">COMPLETE BUNDLE</div>
+          <h3>${eb.name}</h3>
+          <p>${eb.desc}</p>
+        </div>
+        <div class="act">
+          <span class="sprice">${formatPrice(eb.price)}</span>
+          <button type="button" class="sbtn spri" data-buy="${eb.id}">Buy the set</button>
+        </div>
+      </div>`;
+  }).join("");
+
+  const cardsHtml = cat.items.map((it, idx) => renderCard(getEffectiveItem(it), idx)).join("");
+
+  mainEl.innerHTML = `
+    <div class="cat-intro">
+      <div class="kick mono">${cat.tag}</div>
+      <h2>${cat.t}</h2>
+      <p>${cat.p}</p>
+    </div>
+    ${bundlesHtml}
+    <div class="grid">${cardsHtml}</div>
+    ${renderRequestBanner()}
+  `;
+}
+
+function renderCard(item, idx, catLabel){
+  const isSaved = savedIds.includes(item.id);
+  const label = catLabel ? `${catLabel} · ${item.sub}` : `${String(idx + 1).padStart(2, "0")} · ${item.sub}`;
+  return `
+    <div class="pkg">
+      <div class="ph">
+        <div class="pn mono">${label}</div>
+        <h3>${item.name}</h3>
+        <p class="d">${item.desc}</p>
+      </div>
+      <div class="inc">
+        <h4 class="mono">INCLUDES ${item.docs.length} DOCUMENTS</h4>
+        <ul>${item.docs.map(d => `<li>${d}</li>`).join("")}</ul>
+        ${item.note ? `<p class="note">${item.note}</p>` : ""}
+      </div>
+      <div class="pf">
+        <div class="sprice">${formatPrice(item.price)}</div>
+        <div class="act">
+          <button type="button" class="sbtn" data-preview="${item.id}">Preview</button>
+          <button type="button" class="sbtn" data-save="${item.id}">${isSaved ? "Saved" : "Save"}</button>
+          <button type="button" class="sbtn spri" data-buy="${item.id}">Buy</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderRequestBanner(){
+  return `
+    <div class="req">
+      <p>Need a document that is not listed? Request it. Gaps in the catalogue are written in order of demand.</p>
+      <button type="button" class="sbtn" data-open-request="1">Request a template</button>
+    </div>`;
+}
+
+function openPreview(id){
+  const item = findItemById(id);
+  if(!item) return;
+  currentPreviewId = id;
+  document.getElementById("pvTag").textContent = item.sub.toUpperCase();
+  document.getElementById("pvTitle").textContent = item.name;
+  document.getElementById("pvDesc").textContent = item.desc;
+  document.getElementById("pvList").innerHTML = item.docs.map(d => `<li>${d}</li>`).join("");
+  document.getElementById("pvPrice").innerHTML = formatPrice(item.price);
+  document.getElementById("pvSaveBtn").textContent = savedIds.includes(id) ? "Remove from Saved" : "Save for Later";
+  openModal("previewModal");
+}
+
+function handleBuy(id){
+  const item = findItemById(id);
+  if(!item) return;
+  if(item.url && /^https?:\/\//i.test(item.url.trim())){
+    window.open(item.url.trim(), "_blank", "noopener,noreferrer");
+    return;
+  }
+  currentBuyItem = item;
+  document.getElementById("buyTitle").textContent = item.name;
+  document.getElementById("buyMsg").innerHTML = `Price: <b>${formatPrice(item.price)}</b>. Submit your details below to receive the secure checkout &amp; download link via email (or add a direct Lemon Squeezy / Stripe / Razorpay link in <b>Owner Setup</b>).`;
+  openModal("buyModal");
+}
+
+function toggleSave(id){
+  if(savedIds.includes(id)){
+    savedIds = savedIds.filter(x => x !== id);
+    showToast("Removed from saved templates.");
+  } else {
+    savedIds.push(id);
+    showToast("Saved to your shortlist.");
+  }
+  persistSaved();
+  render();
+}
+
+function renderCartModal(){
+  const container = document.getElementById("cartItems");
+  if(!savedIds.length){
+    container.innerHTML = `<p style="color:var(--muted);font-size:.9rem;">You haven't saved any templates yet. Click <b>Save</b> on any package to shortlist it here.</p>`;
+    return;
+  }
+  container.innerHTML = savedIds.map(id => {
+    const it = findItemById(id);
+    if(!it) return "";
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:600;">${it.name}</div>
+          <div class="mono" style="font-size:.82rem;color:var(--ab);">${formatPrice(it.price)}</div>
+        </div>
+        <div class="act">
+          <button type="button" class="sbtn" data-save="${it.id}">Remove</button>
+          <button type="button" class="sbtn spri" data-buy="${it.id}">Buy</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function renderSetupModal(){
+  document.getElementById("currencySelect").value = config.currency || "$";
+  document.getElementById("ownerEmailInput").value = config.ownerEmail || "regulatory@normiqmed.com";
+  const rows = [];
+  DEFAULT_CATALOG.forEach(cat => {
+    cat.bundles.forEach(b => rows.push(getEffectiveItem(b)));
+    cat.items.forEach(it => rows.push(getEffectiveItem(it)));
   });
+  document.getElementById("setupList").innerHTML = rows.map(r => `
+    <div class="setup-row" data-setup-id="${r.id}">
+      <div style="font-size:.86rem;font-weight:500;">${r.name}</div>
+      <input type="text" class="setup-price" value="${String(r.price).replace(/"/g, "&quot;")}" placeholder="Price">
+      <input type="url" class="setup-url" value="${String(r.url).replace(/"/g, "&quot;")}" placeholder="https://checkout-link...">
+    </div>
+  `).join("");
+}
+
+function applySetupInputs(){
+  config.currency = document.getElementById("currencySelect").value;
+  config.ownerEmail = document.getElementById("ownerEmailInput").value.trim() || "regulatory@normiqmed.com";
+  config.overrides = config.overrides || {};
+  document.querySelectorAll("#setupList .setup-row").forEach(row => {
+    const id = row.getAttribute("data-setup-id");
+    const price = row.querySelector(".setup-price").value.trim();
+    const url = row.querySelector(".setup-url").value.trim();
+    config.overrides[id] = { price, url };
+  });
+  saveConfig();
+  render();
+}
+
+function exportUpdatedHtml(){
+  applySetupInputs();
+  const cloned = document.documentElement.cloneNode(true);
+  const modals = cloned.querySelectorAll(".modal-backdrop");
+  modals.forEach(m => m.classList.remove("open"));
+  const toastEl = cloned.querySelector("#toast");
+  if(toastEl) toastEl.classList.remove("show");
+  const bakedScript = `window.BAKED_STORE_CONFIG = ${JSON.stringify(config)};`;
+  let html = "<!DOCTYPE html>\n" + cloned.outerHTML;
+  html = html.replace("const DEFAULT_CONFIG =", bakedScript + "\nconst DEFAULT_CONFIG =");
+  html = html.replace(
+    "return raw ? Object.assign({}, DEFAULT_CONFIG, JSON.parse(raw)) : JSON.parse(JSON.stringify(DEFAULT_CONFIG));",
+    "const base = window.BAKED_STORE_CONFIG || DEFAULT_CONFIG; return raw ? Object.assign({}, base, JSON.parse(raw)) : JSON.parse(JSON.stringify(base));"
+  );
+  const blob = new Blob([html], { type: "text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast("Downloaded index.html with your prices and links.");
+}
+
+// Event delegation
+document.addEventListener("click", e => {
+  const tabBtn = e.target.closest("[data-tab]");
+  if(tabBtn){
+    activeTab = Number(tabBtn.getAttribute("data-tab"));
+    searchQuery = "";
+    document.getElementById("searchInput").value = "";
+    render();
+    return;
+  }
+  const pvBtn = e.target.closest("[data-preview]");
+  if(pvBtn){ openPreview(pvBtn.getAttribute("data-preview")); return; }
+  const buyBtn = e.target.closest("[data-buy]");
+  if(buyBtn){ handleBuy(buyBtn.getAttribute("data-buy")); return; }
+  const saveBtn = e.target.closest("[data-save]");
+  if(saveBtn){
+    toggleSave(saveBtn.getAttribute("data-save"));
+    if(document.getElementById("cartModal").classList.contains("open")) renderCartModal();
+    return;
+  }
+  if(e.target.closest("[data-open-request]")){ openModal("requestModal"); return; }
+  const closeBtn = e.target.closest("[data-close]");
+  if(closeBtn){ closeModal(closeBtn.getAttribute("data-close")); return; }
+  if(e.target.classList.contains("modal-backdrop")){ e.target.classList.remove("open"); }
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  searchQuery = e.target.value;
+  render();
+});
+
+document.getElementById("pvSaveBtn").addEventListener("click", () => {
+  if(currentPreviewId){
+    toggleSave(currentPreviewId);
+    document.getElementById("pvSaveBtn").textContent = savedIds.includes(currentPreviewId) ? "Remove from Saved" : "Save for Later";
+  }
+});
+document.getElementById("pvBuyBtn").addEventListener("click", () => {
+  if(currentPreviewId){ closeModal("previewModal"); handleBuy(currentPreviewId); }
+});
+
+document.getElementById("openRequestNavBtn").addEventListener("click", () => openModal("requestModal"));
+document.getElementById("footerRequestBtn").addEventListener("click", () => openModal("requestModal"));
+document.getElementById("openCartBtn").addEventListener("click", () => { renderCartModal(); openModal("cartModal"); });
+document.getElementById("openOwnerSetupBtn").addEventListener("click", () => { renderSetupModal(); openModal("setupModal"); });
+document.getElementById("footerSetupBtn").addEventListener("click", () => { renderSetupModal(); openModal("setupModal"); });
+
+document.getElementById("saveSetupBtn").addEventListener("click", () => {
+  applySetupInputs();
+  closeModal("setupModal");
+  showToast("Store prices and payment links updated.");
+});
+document.getElementById("resetSetupBtn").addEventListener("click", () => {
+  config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+  saveConfig();
+  renderSetupModal();
+  render();
+  showToast("Reset to default prices.");
+});
+document.getElementById("exportHtmlBtn").addEventListener("click", exportUpdatedHtml);
+
+document.getElementById("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("orderName").value.trim();
+  const email = document.getElementById("orderEmail").value.trim();
+  const company = document.getElementById("orderCompany").value.trim();
+  const item = currentBuyItem;
+  const subject = encodeURIComponent(`Template Order: ${item ? item.name : "NormiQ"}`);
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${company}\nPackage: ${item ? item.name : ""}\nPrice: ${item ? formatPrice(item.price) : ""}`);
+  window.open(`mailto:${config.ownerEmail}?subject=${subject}&body=${body}`, "_blank");
+  closeModal("buyModal");
+  e.target.reset();
+  showToast("Order details prepared for " + config.ownerEmail);
+});
+
+document.getElementById("requestForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const email = document.getElementById("reqEmail").value.trim();
+  const std = document.getElementById("reqStandard").value;
+  const details = document.getElementById("reqDetails").value.trim();
+  const subject = encodeURIComponent(`Template Request (${std})`);
+  const body = encodeURIComponent(`From: ${email}\nStandard: ${std}\nDetails:\n${details}`);
+  window.open(`mailto:${config.ownerEmail}?subject=${subject}&body=${body}`, "_blank");
+  closeModal("requestModal");
+  e.target.reset();
+  showToast("Template request prepared.");
+});
+
+render();
 </script>
 </body>
 </html>
