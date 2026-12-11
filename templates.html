@@ -336,7 +336,6 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
     </a>
     <div class="nav-actions">
       <button type="button" class="nav-link" id="openRequestNavBtn">Request Template</button>
-      <button type="button" class="nav-pill" id="openOwnerSetupBtn">Owner Setup</button>
       <button type="button" class="nav-pill" id="openCartBtn">Saved <span class="badge" id="cartCount">0</span></button>
     </div>
   </div>
@@ -373,7 +372,6 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
   <div class="wrap footer-flex">
     <div>&copy; 2026 NormiQ MedTech Consulting · regulatory@normiqmed.com</div>
     <div class="footer-links">
-      <button type="button" id="footerSetupBtn">Configure Prices &amp; Payment Links</button>
       <button type="button" id="footerRequestBtn">Request a Template</button>
     </div>
   </div>
@@ -793,7 +791,7 @@ function handleBuy(id){
   }
   currentBuyItem = item;
   document.getElementById("buyTitle").textContent = item.name;
-  document.getElementById("buyMsg").innerHTML = `Price: <b>${formatPrice(item.price)}</b>. Submit your details below to receive the secure checkout &amp; download link via email (or add a direct Lemon Squeezy / Stripe / Razorpay link in <b>Owner Setup</b>).`;
+  document.getElementById("buyMsg").innerHTML = `Price: <b>${formatPrice(item.price)}</b>. Submit your details below to receive the secure checkout &amp; download link via email.`;
   openModal("buyModal");
 }
 
@@ -931,8 +929,6 @@ document.getElementById("pvBuyBtn").addEventListener("click", () => {
 document.getElementById("openRequestNavBtn").addEventListener("click", () => openModal("requestModal"));
 document.getElementById("footerRequestBtn").addEventListener("click", () => openModal("requestModal"));
 document.getElementById("openCartBtn").addEventListener("click", () => { renderCartModal(); openModal("cartModal"); });
-document.getElementById("openOwnerSetupBtn").addEventListener("click", () => { renderSetupModal(); openModal("setupModal"); });
-document.getElementById("footerSetupBtn").addEventListener("click", () => { renderSetupModal(); openModal("setupModal"); });
 
 document.getElementById("saveSetupBtn").addEventListener("click", () => {
   applySetupInputs();
