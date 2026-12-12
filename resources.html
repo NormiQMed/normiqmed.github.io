@@ -5,8 +5,127 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://normiqmed.com/resources.html">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<title>Resources | NormiQ Medtech Consulting</title>
+<meta name="description" content="Practitioner regulatory briefings, interactive audit readiness self-checks, and QMS/SaMD intelligence from NormiQ MedTech Consulting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://normiqmed.com/resources.html">
+<meta property="og:title" content="Regulatory Intelligence &amp; Resources | NormiQ MedTech Consulting">
+<meta property="og:description" content="Practitioner briefings on ISO 13485, FDA QMSR, EU MDR post-market surveillance, and AI/SaMD governance.">
+<meta property="og:image" content="https://normiqmed.com/assets/hero-lab.png">
+<title>Resources | NormiQ MedTech Consulting</title>
 <link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .res-hero{padding:110px 0 56px; border-bottom:1px solid var(--line);}
+  .res-hero h1{font-size:clamp(2rem,3.6vw,2.6rem); max-width:20ch;}
+  .res-hero .section-intro{margin-top:16px; margin-bottom:0;}
+
+  /* Featured Briefing */
+  .featured-card{
+    display:grid; grid-template-columns:1.35fr 1fr; gap:36px; align-items:center;
+    border:1px solid var(--accent); background:var(--panel); padding:36px; margin-top:8px;
+  }
+  .featured-badge{
+    display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono',monospace;
+    font-size:.74rem; color:var(--accent-bright); letter-spacing:.04em; margin-bottom:14px;
+  }
+  .featured-card h2{font-size:1.65rem; line-height:1.22; margin-bottom:12px;}
+  .featured-card p{font-size:.96rem; margin-bottom:20px;}
+  .featured-aside{
+    border-left:1px solid var(--line); padding-left:30px;
+  }
+  .featured-aside h4{font-family:'IBM Plex Mono',monospace; font-size:.74rem; color:var(--accent-bright); margin-bottom:12px; letter-spacing:.05em;}
+  .featured-aside ul{list-style:none;}
+  .featured-aside li{
+    position:relative; padding-left:18px; margin-bottom:10px; font-size:.88rem; color:var(--muted);
+  }
+  .featured-aside li::before{content:"–"; position:absolute; left:0; color:var(--accent-bright);}
+
+  /* Filter Toolbar */
+  .res-toolbar{
+    display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    padding:28px 0 24px; border-bottom:1px solid var(--line); margin-bottom:32px;
+  }
+  .filter-pills{display:flex; gap:8px; flex-wrap:wrap;}
+  .fpill{
+    background:var(--panel); border:1px solid var(--line); color:var(--muted);
+    font-family:'Space Grotesk',sans-serif; font-size:.86rem; font-weight:500;
+    padding:9px 16px; cursor:pointer; transition:all .15s ease;
+  }
+  .fpill:hover{color:var(--text); border-color:var(--muted);}
+  .fpill.active{background:var(--accent); border-color:var(--accent); color:#0A0B0D; font-weight:600;}
+  .res-search{
+    background:var(--panel); border:1px solid var(--line); color:var(--text);
+    font-family:'Space Grotesk',sans-serif; font-size:.88rem; padding:9px 14px; width:250px; max-width:100%;
+  }
+  .res-search:focus{outline:none; border-color:var(--accent-bright);}
+
+  /* Editorial Grid */
+  .res-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  .res-card{
+    border:1px solid var(--line); background:var(--panel); padding:28px;
+    display:flex; flex-direction:column; transition:border-color .15s ease, transform .15s ease;
+  }
+  .res-card:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .res-meta{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono',monospace; font-size:.74rem; color:var(--accent-bright); margin-bottom:12px;
+  }
+  .res-meta .rtime{color:var(--muted);}
+  .res-card h3{font-size:1.2rem; line-height:1.3; margin-bottom:10px;}
+  .res-card p{font-size:.92rem; flex-grow:1; margin-bottom:18px;}
+  .res-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px;}
+  .res-tags span{
+    font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--muted);
+    border:1px solid var(--line); padding:4px 9px; background:var(--bg);
+  }
+  .res-foot{
+    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+    padding-top:16px; border-top:1px solid var(--line);
+  }
+  .res-foot a.read-link{
+    text-decoration:none; font-size:.9rem; font-weight:500; color:var(--text);
+  }
+  .res-foot a.read-link:hover{color:var(--accent-bright);}
+  .res-foot a.tpl-link{
+    text-decoration:none; font-family:'IBM Plex Mono',monospace; font-size:.76rem; color:var(--muted);
+  }
+  .res-foot a.tpl-link:hover{color:var(--accent-bright);}
+
+  /* Interactive Readiness Self-Check */
+  .check-box{
+    border:1px solid var(--line); background:var(--panel); padding:34px; margin-top:12px;
+  }
+  .check-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:36px; align-items:start;}
+  .check-item{
+    display:flex; align-items:flex-start; gap:14px; padding:14px 0; border-bottom:1px solid var(--line); cursor:pointer;
+  }
+  .check-item:last-child{border-bottom:none;}
+  .check-item input{margin-top:4px; accent-color:var(--accent); width:16px; height:16px; flex-shrink:0; cursor:pointer;}
+  .check-item strong{display:block; font-size:.94rem; color:var(--text); font-weight:500; margin-bottom:2px;}
+  .check-item span{display:block; font-size:.84rem; color:var(--muted);}
+  .score-panel{
+    border:1px solid var(--line); background:var(--bg); padding:26px;
+  }
+  .score-num{font-family:'IBM Plex Mono',monospace; font-size:2.2rem; color:var(--accent-bright); line-height:1; margin:8px 0 12px;}
+  .score-bar-track{height:6px; background:var(--line); margin-bottom:16px; overflow:hidden;}
+  .score-bar-fill{height:100%; background:var(--accent-bright); width:0%; transition:width .25s ease;}
+
+  /* Topic Request Strip */
+  .topic-strip{
+    border:1px solid var(--line); background:var(--panel); padding:30px;
+    display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;
+  }
+  .topic-form{display:flex; gap:10px; flex-wrap:wrap; flex:1; max-width:520px;}
+  .topic-form input{
+    flex:1; min-width:200px; padding:11px 14px; background:var(--bg); border:1px solid var(--line);
+    color:var(--text); font-family:'Space Grotesk',sans-serif; font-size:.9rem;
+  }
+  .topic-form input:focus{outline:none; border-color:var(--accent-bright);}
+
+  @media(max-width:900px){
+    .featured-card,.check-grid,.res-grid{grid-template-columns:1fr;}
+    .featured-aside{border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:22px;}
+  }
+</style>
 </head>
 <body>
 
@@ -41,51 +160,126 @@
   </div>
 </nav>
 
-<section class="page-hero">
-  <div class="container page-hero-content">
-    <div class="hero-kicker mono">INSIGHTS</div>
-    <h1>Regulatory intelligence, not training content.</h1>
-    <p class="section-intro">Analysis on medical device regulation, audits, and compliance risk — written from what actually shows up in audit rooms and submission reviews.</p>
+<section class="res-hero">
+  <div class="container">
+    <div class="hero-kicker mono">REGULATORY INTELLIGENCE · PRACTITIONER BRIEFINGS</div>
+    <h1>Regulatory intelligence, built for audit rooms—not classrooms.</h1>
+    <p class="section-intro">Field-tested briefings on ISO 13485, FDA QMSR, EU MDR technical files, and AI/SaMD governance—focused on where submissions stall and inspections generate findings.</p>
   </div>
 </section>
 
 <section>
   <div class="container">
-    <div class="insight-row">
-      <span class="cat">AUDIT READINESS &amp; FAILURES</span>
-      <h3>Why most ISO 13485 systems fail during Notified Body audits</h3>
-      <p>A practical look at recurring gaps seen during real audits — and how to fix them before the inspector arrives.</p>
-      <a href="insights/iso-13485-audit-failures.html" class="read">Read insight →</a>
+    <div class="featured-card">
+      <div>
+        <div class="featured-badge">FEATURED BRIEFING · AUDIT READINESS</div>
+        <h2>Why most ISO 13485 systems fail during Notified Body audits</h2>
+        <p>Auditors rarely cite missing procedures—they cite broken evidence chains between CAPA root causes, supplier re-evaluations, and management review inputs. Here is how to find and close those gaps before audit day.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="insights/iso-13485-audit-failures.html" class="btn btn-primary">Read the briefing →</a>
+          <a href="templates.html" class="btn btn-secondary">View Audit Templates</a>
+        </div>
+      </div>
+      <div class="featured-aside">
+        <h4>WHAT THIS BRIEFING COVERS</h4>
+        <ul>
+          <li>Why paper-only CAPAs fail effectiveness checks</li>
+          <li>The 4 records investigators sample first under QMSR</li>
+          <li>Fixing disconnected DHF and ISO 14971 risk traceability</li>
+          <li>Pre-audit simulation checklist for QA/RA leads</li>
+        </ul>
+      </div>
     </div>
-    <div class="insight-row">
-      <span class="cat">AI, SaMD &amp; SOFTWARE</span>
-      <h3>AI medical devices: where GMLP strategies break down</h3>
-      <p>Why most AI compliance plans collapse during validation, and what regulators actually expect from governance frameworks.</p>
-      <a href="insights/AI-MD-GMLP.html" class="read">Read insight →</a>
+
+    <div class="res-toolbar">
+      <div class="filter-pills" id="filterPills">
+        <button type="button" class="fpill active" data-filter="all">All Briefings (4)</button>
+        <button type="button" class="fpill" data-filter="qms">Quality Systems (2)</button>
+        <button type="button" class="fpill" data-filter="reg">EU MDR &amp; Regulatory (1)</button>
+        <button type="button" class="fpill" data-filter="samd">SaMD &amp; AI (1)</button>
+      </div>
+      <input type="search" id="resSearch" class="res-search" placeholder="Search briefings (e.g. PMS, GMLP, CAPA)...">
     </div>
-    <div class="insight-row">
-      <span class="cat">EU MDR / REGULATORY CHANGES</span>
-      <h3>PMS under EU MDR: what auditors expect vs. what companies do</h3>
-      <p>Bridging the expectation gap between post-market surveillance regulations and actual implementation.</p>
-      <a href="insights/EUMDR-PMS.html" class="read">Read insight →</a>
+
+    <div class="res-grid" id="resGrid"></div>
+  </div>
+</section>
+
+<section class="why-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="hero-kicker mono" style="margin-bottom:10px;">INTERACTIVE SELF-CHECK</div>
+      <h2>5-point inspection &amp; submission readiness check</h2>
+      <p>Check the controls you currently have operating with traceable evidence to gauge where your system stands.</p>
     </div>
-    <div class="insight-row" style="border-bottom:none;">
-      <span class="cat">QUALITY SYSTEM EXECUTION</span>
-      <h3>From documentation to operations: making your QMS actually work</h3>
-      <p>How to move from compliance paperwork to an operational quality system that scales with the organization.</p>
-      <a href="insights/Op-QMS.html" class="read">Read insight →</a>
+    <div class="check-box">
+      <div class="check-grid">
+        <div id="checklistItems">
+          <label class="check-item">
+            <input type="checkbox" class="rc-box" value="1">
+            <div>
+              <strong>1. Risk-to-Verification Traceability</strong>
+              <span>Every hazard in your ISO 14971 FMEA traces directly to a DHF verification protocol and IFU disclosure.</span>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="rc-box" value="1">
+            <div>
+              <strong>2. CAPA Effectiveness Evidence</strong>
+              <span>Closed CAPAs include documented effectiveness checks showing zero recurrence—not just retraining sign-offs.</span>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="rc-box" value="1">
+            <div>
+              <strong>3. FDA QMSR &amp; Management Review Readiness</strong>
+              <span>Internal audits, supplier evaluations, and management review outputs are structured for FDA investigator review.</span>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="rc-box" value="1">
+            <div>
+              <strong>4. EU MDR PMS / PSUR Alignment</strong>
+              <span>Post-market surveillance data feeds directly into CER updates and risk file re-assessments on schedule.</span>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="rc-box" value="1">
+            <div>
+              <strong>5. SaMD Change, SOUP &amp; SBOM Control</strong>
+              <span>Software releases, third-party SOUP updates, and cybersecurity SBOMs follow IEC 62304 &amp; IEC 81001-5-1 gates.</span>
+            </div>
+          </label>
+        </div>
+        <div class="score-panel">
+          <div class="mono" style="font-size:.74rem;color:var(--accent-bright);">READINESS SNAPSHOT</div>
+          <div class="score-num" id="scoreNum">0 / 5</div>
+          <div class="score-bar-track"><div class="score-bar-fill" id="scoreFill"></div></div>
+          <p id="scoreText" style="font-size:.9rem;margin-bottom:20px;">Select the controls currently active in your organisation to see your recommended next step.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="contact.html" class="btn btn-primary">Request Gap Assessment</a>
+            <a href="templates.html" class="btn btn-secondary">Browse Templates</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="final-cta">
+<section>
   <div class="container">
-    <h2>Looking for something more specific to your product?</h2>
-    <p>Insights are general. Your product, classification, and market mix are not — that's what an assessment is for.</p>
-    <div class="final-cta-buttons">
-      <a href="contact.html" class="btn btn-primary">Book a consultation</a>
-      <a href="templates.html" class="btn btn-secondary">Browse templates</a>
+    <div class="topic-strip">
+      <div>
+        <h3 style="font-size:1.15rem;margin-bottom:4px;">Want a briefing on a specific audit or submission topic?</h3>
+        <p style="font-size:.9rem;">Suggest a regulatory challenge—new briefings are published around real industry bottlenecks.</p>
+      </div>
+      <form class="topic-form" id="topicForm" action="https://formspree.io/f/xgovywza" method="POST">
+        <input type="email" name="email" required placeholder="Your work email">
+        <input type="text" name="message" required placeholder="Topic (e.g., FDA PCCP, MDSAP Brazil)">
+        <button type="submit" class="btn btn-primary" style="cursor:pointer;">Request Topic</button>
+      </form>
     </div>
+    <p id="topicStatus" style="display:none;color:var(--accent-bright);font-size:.88rem;margin-top:12px;">Thank you—your topic request has been sent to NormiQ.</p>
   </div>
 </section>
 
@@ -102,23 +296,28 @@
           <span class="logo-divider"></span>
           <span class="logo-text">Normi<span class="q-accent">Q</span></span>
         </a>
-        <p style="margin-top:18px; max-width:32ch;">Independent regulatory and quality systems practice for medical device manufacturers.</p>
+        <p style="margin-top:18px; max-width:32ch;">Independent quality systems, regulatory, and SaMD advisory for medical device manufacturers.</p>
       </div>
       <div class="footer-section">
         <h4>Services</h4>
         <a href="services.html">QMS Architecture</a>
-        <a href="services.html">Digital &amp; AI Alignment</a>
-        <a href="services.html">Market Authorization</a>
+        <a href="services.html">Regulatory &amp; Technical Files</a>
+        <a href="services.html">SaMD &amp; AI Governance</a>
+        <a href="templates.html">QMS Templates</a>
       </div>
       <div class="footer-section">
         <h4>Company</h4>
         <a href="about.html">About</a>
         <a href="approach.html">Approach</a>
         <a href="resources.html">Resources</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
       </div>
       <div class="footer-section">
         <h4>Contact</h4>
         <p>regulatory@normiqmed.com</p>
+        <!-- LINKEDIN: When ready, remove the comment tags below and paste your LinkedIn URL -->
+        <!-- <a href="https://www.linkedin.com/company/normiqmed" target="_blank" rel="noopener noreferrer">LinkedIn</a> -->
       </div>
     </div>
     <div class="footer-bottom">&copy; 2026 NormiQ MedTech Consulting. All rights reserved.</div>
@@ -126,18 +325,145 @@
 </footer>
 
 <script>
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    mobileMenu.classList.toggle('active');
+const BRIEFINGS = [
+  {
+    cat: "qms",
+    catLabel: "AUDIT READINESS & FAILURES",
+    readTime: "6 MIN READ",
+    title: "Why most ISO 13485 systems fail during Notified Body audits",
+    summary: "A practical look at recurring evidence-chain gaps seen during real audits—and how to remediate them before the inspector arrives.",
+    tags: ["ISO 13485:2016", "FDA QMSR", "CAPA"],
+    url: "insights/iso-13485-audit-failures.html",
+    tplLabel: "Audit Package →"
+  },
+  {
+    cat: "samd",
+    catLabel: "AI, SaMD & SOFTWARE",
+    readTime: "7 MIN READ",
+    title: "AI medical devices: where GMLP strategies break down",
+    summary: "Why most AI compliance plans collapse during validation, and what regulators expect from PCCP, dataset drift, and ISO 42001 governance.",
+    tags: ["IEC 62304", "GMLP / PCCP", "ISO 42001"],
+    url: "insights/AI-MD-GMLP.html",
+    tplLabel: "SaMD Packages →"
+  },
+  {
+    cat: "reg",
+    catLabel: "EU MDR & POST-MARKET",
+    readTime: "6 MIN READ",
+    title: "PMS under EU MDR: what auditors expect vs. what companies do",
+    summary: "Bridging the expectation gap between Annex III / MDCG 2022-21 PSUR requirements and day-to-day complaint & trend analysis.",
+    tags: ["EU MDR Art. 83–86", "PSUR", "PMCF"],
+    url: "insights/EUMDR-PMS.html",
+    tplLabel: "PMS Package →"
+  },
+  {
+    cat: "qms",
+    catLabel: "QUALITY SYSTEM EXECUTION",
+    readTime: "5 MIN READ",
+    title: "From documentation to operations: making your QMS actually work",
+    summary: "How to move from static compliance paperwork to an operational quality system that scales across engineering and manufacturing.",
+    tags: ["Operational QMS", "DHF", "Training"],
+    url: "insights/Op-QMS.html",
+    tplLabel: "Core QMS Set →"
+  }
+];
+
+let activeFilter = "all";
+let searchTerm = "";
+
+function renderBriefings(){
+  const q = searchTerm.trim().toLowerCase();
+  const list = BRIEFINGS.filter(b => {
+    const matchCat = activeFilter === "all" || b.cat === activeFilter;
+    const matchQ = !q || (b.title + " " + b.summary + " " + b.tags.join(" ")).toLowerCase().includes(q);
+    return matchCat && matchQ;
   });
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      mobileMenu.classList.remove('active');
+  const grid = document.getElementById("resGrid");
+  if(!list.length){
+    grid.innerHTML = `<div style="grid-column:1/-1;border:1px dashed var(--line);padding:32px;text-align:center;color:var(--muted);">No briefings matched your filter. Try clearing the search box.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(b => `
+    <article class="res-card">
+      <div class="res-meta">
+        <span>${b.catLabel}</span>
+        <span class="rtime">${b.readTime}</span>
+      </div>
+      <h3>${b.title}</h3>
+      <p>${b.summary}</p>
+      <div class="res-tags">${b.tags.map(t => `<span>${t}</span>`).join("")}</div>
+      <div class="res-foot">
+        <a href="${b.url}" class="read-link">Read briefing →</a>
+        <a href="templates.html" class="tpl-link">${b.tplLabel}</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.getElementById("filterPills").addEventListener("click", e => {
+  const btn = e.target.closest(".fpill");
+  if(!btn) return;
+  activeFilter = btn.getAttribute("data-filter");
+  document.querySelectorAll(".fpill").forEach(p => p.classList.toggle("active", p === btn));
+  renderBriefings();
+});
+
+document.getElementById("resSearch").addEventListener("input", e => {
+  searchTerm = e.target.value;
+  renderBriefings();
+});
+
+// Readiness self-check
+const boxes = document.querySelectorAll(".rc-box");
+function updateScore(){
+  let count = 0;
+  boxes.forEach(b => { if(b.checked) count++; });
+  document.getElementById("scoreNum").textContent = `${count} / 5`;
+  document.getElementById("scoreFill").style.width = `${(count / 5) * 100}%`;
+  const msg = document.getElementById("scoreText");
+  if(count <= 1){
+    msg.textContent = "Early stage: focus on establishing core ISO 13485 / QMSR procedures and risk-to-DHF traceability before external audits.";
+  } else if(count <= 3){
+    msg.textContent = "Developing: core pieces exist, but evidence-chain gaps in CAPA, PMS, or SaMD release controls are likely to draw audit findings.";
+  } else if(count === 4){
+    msg.textContent = "Strong foundation: close the remaining control gap and run a targeted mock-audit before Notified Body or FDA review.";
+  } else {
+    msg.textContent = "Audit-ready baseline: maintain periodic internal audits, management reviews, and PSUR/PCCP updates as your product evolves.";
+  }
+}
+boxes.forEach(b => b.addEventListener("change", updateScore));
+
+// Topic request via Formspree
+document.getElementById("topicForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target;
+  try {
+    const res = await fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { "Accept": "application/json" }
     });
+    if(res.ok){
+      form.reset();
+      document.getElementById("topicStatus").style.display = "block";
+    }
+  } catch(err){}
+});
+
+renderBriefings();
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+});
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('active');
   });
+});
 </script>
 </body>
 </html>
