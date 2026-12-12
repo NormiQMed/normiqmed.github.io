@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://normiqmed.com/templates.html">
+<link rel="icon" href="https://normiqmed.com/favicon.ico" type="image/x-icon">
+<meta name="description" content="Audit-ready ISO 13485, FDA QMSR, MDSAP, EU MDR, and IEC 62304 controlled-document .docx template packages from NormiQ MedTech Consulting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://normiqmed.com/templates.html">
+<meta property="og:title" content="Regulatory &amp; QMS Templates | NormiQ MedTech Consulting">
+<meta property="og:description" content="Editable .docx procedures, forms, and technical file templates mapped to ISO 13485, FDA QMSR, EU MDR, and IEC 62304.">
+<meta property="og:image" content="https://normiqmed.com/assets/hero-lab.png">
 <title>Regulatory &amp; QMS Template Store | NormiQ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -335,8 +343,13 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
       <span class="logo-text">Normi<span class="q-accent">Q</span></span>
     </a>
     <div class="nav-actions">
+      <a href="https://normiqmed.com/services.html" class="nav-link">Services</a>
+      <a href="https://normiqmed.com/approach.html" class="nav-link">Approach</a>
+      <a href="https://normiqmed.com/resources.html" class="nav-link">Resources</a>
+      <a href="https://normiqmed.com/about.html" class="nav-link">About</a>
       <button type="button" class="nav-link" id="openRequestNavBtn">Request Template</button>
       <button type="button" class="nav-pill" id="openCartBtn">Saved <span class="badge" id="cartCount">0</span></button>
+      <a href="https://normiqmed.com/contact.html" class="sbtn spri" style="padding:8px 14px;">Book Consultation</a>
     </div>
   </div>
 </nav>
@@ -372,8 +385,13 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
   <div class="wrap footer-flex">
     <div>&copy; 2026 NormiQ MedTech Consulting · regulatory@normiqmed.com</div>
     <div class="footer-links">
+      <a href="https://normiqmed.com/services.html" style="text-decoration:none;">Services</a>
+      <a href="https://normiqmed.com/resources.html" style="text-decoration:none;">Resources</a>
+      <a href="https://normiqmed.com/privacy.html" style="text-decoration:none;">Privacy Policy</a>
       <button type="button" id="footerTermsBtn">Terms &amp; Conditions</button>
       <button type="button" id="footerRequestBtn">Request a Template</button>
+      <!-- LINKEDIN: When ready, remove the comment tags below and paste your LinkedIn URL -->
+      <!-- <a href="https://www.linkedin.com/company/normiqmed" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">LinkedIn</a> -->
     </div>
   </div>
 </footer>
@@ -1031,7 +1049,7 @@ function fallbackCopy(text, toastMsg){
   ta.remove();
 }
 
-document.getElementById("orderForm").addEventListener("submit", e => {
+document.getElementById("orderForm").addEventListener("submit", async e => {
   e.preventDefault();
   const name = document.getElementById("orderName").value.trim();
   const email = document.getElementById("orderEmail").value.trim();
@@ -1039,31 +1057,67 @@ document.getElementById("orderForm").addEventListener("submit", e => {
   const item = currentBuyItem;
   const subj = `Template Order: ${item ? item.name : "NormiQ"}`;
   const plain = `Package: ${item ? item.name : ""}\nPrice: ${item ? formatPrice(item.price) : ""}\nName: ${name}\nEmail: ${email}\nCompany: ${company}`;
-  document.getElementById("buySummaryText").textContent = plain;
+
+  let sentDirect = false;
+  try {
+    const fd = new FormData();
+    fd.append("type", "Template Order");
+    fd.append("package", item ? item.name : "");
+    fd.append("price", item ? formatPrice(item.price) : "");
+    fd.append("name", name);
+    fd.append("email", email);
+    fd.append("company", company);
+    const res = await fetch("https://formspree.io/f/xgovywza", {
+      method: "POST",
+      body: fd,
+      headers: { "Accept": "application/json" }
+    });
+    if(res.ok) sentDirect = true;
+  } catch(err){}
+
+  document.getElementById("buySummaryText").textContent = (sentDirect ? "Submitted directly to NormiQ! We will send your payment link and .docx package shortly.\n\n" : "") + plain;
   document.getElementById("buyGmailLink").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(config.ownerEmail)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(plain)}`;
   document.getElementById("buyMailtoLink").href = `mailto:${config.ownerEmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(plain)}`;
   document.getElementById("buyCopyBtn").onclick = () => copyTextSafe(plain, "Order details copied!");
   document.getElementById("orderForm").style.display = "none";
   document.getElementById("buySuccess").style.display = "block";
+  if(sentDirect) showToast("Order sent directly to NormiQ!");
 });
 document.getElementById("buyResetBtn").addEventListener("click", () => {
   document.getElementById("buySuccess").style.display = "none";
   document.getElementById("orderForm").style.display = "block";
 });
 
-document.getElementById("requestForm").addEventListener("submit", e => {
+document.getElementById("requestForm").addEventListener("submit", async e => {
   e.preventDefault();
   const email = document.getElementById("reqEmail").value.trim();
   const std = document.getElementById("reqStandard").value;
   const details = document.getElementById("reqDetails").value.trim();
   const subj = `Template Request (${std})`;
   const plain = `From: ${email}\nStandard: ${std}\nDetails:\n${details}`;
-  document.getElementById("reqSummaryText").textContent = plain;
+
+  let sentDirect = false;
+  try {
+    const fd = new FormData();
+    fd.append("type", "Template Request");
+    fd.append("email", email);
+    fd.append("standard", std);
+    fd.append("message", details);
+    const res = await fetch("https://formspree.io/f/xgovywza", {
+      method: "POST",
+      body: fd,
+      headers: { "Accept": "application/json" }
+    });
+    if(res.ok) sentDirect = true;
+  } catch(err){}
+
+  document.getElementById("reqSummaryText").textContent = (sentDirect ? "Submitted directly to NormiQ!\n\n" : "") + plain;
   document.getElementById("reqGmailLink").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(config.ownerEmail)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(plain)}`;
   document.getElementById("reqMailtoLink").href = `mailto:${config.ownerEmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(plain)}`;
   document.getElementById("reqCopyBtn").onclick = () => copyTextSafe(plain, "Request copied!");
   document.getElementById("requestForm").style.display = "none";
   document.getElementById("reqSuccess").style.display = "block";
+  if(sentDirect) showToast("Template request sent directly to NormiQ!");
 });
 document.getElementById("reqResetBtn").addEventListener("click", () => {
   document.getElementById("reqSuccess").style.display = "none";
