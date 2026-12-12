@@ -325,7 +325,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
 
 <nav class="navbar">
   <div class="nav-inner">
-    <a href="#top" class="logo">
+    <a href="https://normiqmed.com/" class="logo">
       <svg class="logo-mark" width="28" height="28" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="17" cy="17" r="13.5" stroke="#7AA9D6" stroke-width="1.6"/>
         <line x1="17" y1="1.5" x2="17" y2="8" stroke="#7AA9D6" stroke-width="1.6"/>
@@ -372,6 +372,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
   <div class="wrap footer-flex">
     <div>&copy; 2026 NormiQ MedTech Consulting · regulatory@normiqmed.com</div>
     <div class="footer-links">
+      <button type="button" id="footerTermsBtn">Terms &amp; Conditions</button>
       <button type="button" id="footerRequestBtn">Request a Template</button>
     </div>
   </div>
@@ -432,6 +433,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
         <label for="orderCompany">Company / Device Name (optional)</label>
         <input id="orderCompany" type="text" placeholder="MedTech Pvt Ltd">
       </div>
+      <p style="font-size:.78rem;color:var(--muted);margin-bottom:12px;">Digital templates are non-refundable. See our <button type="button" id="buyTermsLink" style="background:none;border:0;color:var(--ab);text-decoration:underline;cursor:pointer;font:inherit;padding:0;">Terms &amp; Conditions</button>.</p>
       <button type="submit" class="sbtn spri" style="width:100%;padding:12px;">Prepare Order Request</button>
     </form>
     <div id="buySuccess" style="display:none;">
@@ -492,6 +494,45 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
         <button type="button" id="reqCopyBtn" class="sbtn" style="flex:1;">Copy Details</button>
       </div>
       <button type="button" id="reqResetBtn" class="nav-link" style="margin-top:10px;padding-left:0;">Edit request</button>
+    </div>
+  </div>
+</div>
+
+<!-- TERMS & CONDITIONS MODAL -->
+<div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="kick mono" style="margin-bottom:4px;">STORE POLICY</div>
+        <h3>Terms &amp; Conditions</h3>
+      </div>
+      <button type="button" class="close-btn" data-close="termsModal">&times;</button>
+    </div>
+    <div style="font-size:.89rem;color:var(--muted);line-height:1.65;display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <div class="mono" style="font-size:.75rem;color:var(--ab);margin-bottom:4px;">1. DIGITAL PRODUCTS &amp; DELIVERY</div>
+        <p>All templates sold on NormiQ are downloadable digital files (editable Microsoft Word <code>.docx</code> documents). No physical items are shipped.</p>
+      </div>
+      <div>
+        <div class="mono" style="font-size:.75rem;color:var(--ab);margin-bottom:4px;">2. NO-REFUND POLICY</div>
+        <p>Because these are instant-access digital documents that cannot be returned once delivered, <strong style="color:var(--text);">all sales are final and refunds or cancellations are not available</strong>.</p>
+      </div>
+      <div>
+        <div class="mono" style="font-size:.75rem;color:var(--ab);margin-bottom:4px;">3. MISSING FILE / RE-DELIVERY GUARANTEE</div>
+        <p>If you do not receive your template after completing payment (for example, due to a technical issue or email typo), email <strong style="color:var(--text);">regulatory@normiqmed.com</strong> with your payment confirmation and the email address you want the files sent to. We will verify your payment and re-send your template package within 24–48 hours (and no later than 7 days) at no extra cost.</p>
+      </div>
+      <div>
+        <div class="mono" style="font-size:.75rem;color:var(--ab);margin-bottom:4px;">4. SINGLE-ORGANISATION LICENCE</div>
+        <p>Each purchase grants a non-exclusive, non-transferable licence to adapt and use the templates within your own organisation. Reselling, sharing publicly, or redistributing the templates outside your organisation is not permitted.</p>
+      </div>
+      <div>
+        <div class="mono" style="font-size:.75rem;color:var(--ab);margin-bottom:4px;">5. REGULATORY RESPONSIBILITY</div>
+        <p>Templates are structured around applicable standards (such as ISO 13485, FDA QMSR, EU MDR, and IEC 62304), but you are responsible for tailoring and validating them for your specific medical device, risk class, and target markets. Purchasing a template does not constitute formal legal or regulatory consulting advice.</p>
+      </div>
+      <div>
+        <div class="mono" style="font-size:.75rem;color:var(--ab);margin-bottom:4px;">6. CONTACT</div>
+        <p>For delivery support or licensing questions, contact <strong style="color:var(--text);">regulatory@normiqmed.com</strong>.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -953,6 +994,8 @@ document.getElementById("pvBuyBtn").addEventListener("click", () => {
 });
 
 document.getElementById("openRequestNavBtn").addEventListener("click", () => openModal("requestModal"));
+document.getElementById("footerTermsBtn").addEventListener("click", () => openModal("termsModal"));
+document.getElementById("buyTermsLink").addEventListener("click", () => openModal("termsModal"));
 document.getElementById("footerRequestBtn").addEventListener("click", () => openModal("requestModal"));
 document.getElementById("openCartBtn").addEventListener("click", () => { renderCartModal(); openModal("cartModal"); });
 
