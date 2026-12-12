@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"> 
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -273,7 +273,10 @@
         <h3 style="font-size:1.15rem;margin-bottom:4px;">Want a briefing on a specific audit or submission topic?</h3>
         <p style="font-size:.9rem;">Suggest a regulatory challenge—new briefings are published around real industry bottlenecks.</p>
       </div>
-      <form class="topic-form" id="topicForm" action="https://formspree.io/f/xgovywza" method="POST">
+      <form class="topic-form" id="topicForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="368f7a9e-cfb8-40e3-8022-d3f3596273a3">
+        <input type="hidden" name="subject" value="NormiQ Resources Topic Request">
+        <input type="hidden" name="from_name" value="NormiQ Resources">
         <input type="email" name="email" required placeholder="Your work email">
         <input type="text" name="message" required placeholder="Topic (e.g., FDA PCCP, MDSAP Brazil)">
         <button type="submit" class="btn btn-primary" style="cursor:pointer;">Request Topic</button>
