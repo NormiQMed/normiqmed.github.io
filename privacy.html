@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://normiqmed.com/privacy.html">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<meta name="description" content="Privacy Policy for NormiQ MedTech Consulting, covering consultation inquiries, template purchases, and data handling.">
+<title>Privacy Policy | NormiQ MedTech Consulting</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <svg class="logo-mark" width="30" height="30" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="17" cy="17" r="13.5" stroke="#7AA9D6" stroke-width="1.6"/>
+        <line x1="17" y1="1.5" x2="17" y2="8" stroke="#7AA9D6" stroke-width="1.6"/>
+        <circle cx="17" cy="17" r="2.6" fill="#7AA9D6"/>
+      </svg>
+      <span class="logo-divider"></span>
+      <span class="logo-text">Normi<span class="q-accent">Q</span></span>
+    </a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="templates.html">Templates</a></li>
+      <li><a href="approach.html">Approach</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-cta">Book Consultation</a></li>
+    </ul>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="services.html">Services</a>
+    <a href="templates.html">Templates</a>
+    <a href="approach.html">Approach</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Book Consultation</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="hero-kicker">LEGAL &amp; PRIVACY</div>
+    <h1>Privacy Policy</h1>
+    <p class="article-subtitle" style="margin-bottom:0;">Last updated: December 2026</p>
+  </div>
+</section>
+
+<section>
+  <div class="article-wrap">
+    <h2>1. Information We Collect</h2>
+    <p>When you book a consultation, request a template, or purchase a digital product from NormiQ MedTech Consulting (<strong>normiqmed.com</strong>), we collect only the information you voluntarily provide—such as your name, work email address, company name, and project or order details.</p>
+
+    <h2>2. How We Use Your Information</h2>
+    <p>We use your contact and order details solely to respond to consultation inquiries, process and deliver purchased template packages, provide customer support (including re-sending missing digital files), and issue payment receipts or invoices.</p>
+
+    <h2>3. Payments &amp; Third-Party Services</h2>
+    <p>Online payments are processed through secure third-party payment providers (such as Razorpay or designated checkout links). NormiQ does not store your credit/debit card numbers, UPI credentials, or bank account details on this website. Contact form submissions are routed through Formspree solely for email delivery.</p>
+
+    <h2>4. Data Sharing &amp; Retention</h2>
+    <p>We do not sell, rent, or trade your personal or company information to third parties. Inquiry and purchase records are retained only as long as necessary to deliver services, support your template licence, and meet applicable accounting or legal requirements.</p>
+
+    <h2>5. Your Rights &amp; Contact</h2>
+    <p>You may request access to, correction of, or deletion of your personal contact details at any time by emailing <strong>regulatory@normiqmed.com</strong>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <a href="index.html" class="logo">
+          <svg class="logo-mark" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="17" cy="17" r="13.5" stroke="#7AA9D6" stroke-width="1.6"/>
+            <line x1="17" y1="1.5" x2="17" y2="8" stroke="#7AA9D6" stroke-width="1.6"/>
+            <circle cx="17" cy="17" r="2.6" fill="#7AA9D6"/>
+          </svg>
+          <span class="logo-divider"></span>
+          <span class="logo-text">Normi<span class="q-accent">Q</span></span>
+        </a>
+        <p style="margin-top:18px; max-width:32ch;">Independent regulatory and quality systems practice for medical device manufacturers.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Services</h4>
+        <a href="services.html">QMS Architecture</a>
+        <a href="services.html">Digital &amp; AI Alignment</a>
+        <a href="services.html">Market Authorization</a>
+      </div>
+      <div class="footer-section">
+        <h4>Company</h4>
+        <a href="about.html">About</a>
+        <a href="approach.html">Approach</a>
+        <a href="resources.html">Resources</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>regulatory@normiqmed.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 NormiQ MedTech Consulting. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('active');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+    });
+  });
+</script>
+</body>
+</html>
