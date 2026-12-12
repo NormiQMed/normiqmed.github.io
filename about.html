@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="canonical" href="https://normiqmed.com/about.html">
+<link rel="canonical" href="https://normiqmed.com/contact.html">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<meta name="description" content="About NormiQ MedTech Consulting — an independent medical device advisory integrating ISO 13485/FDA QMSR quality systems, EU MDR/510(k) regulatory strategy, and SaMD/AI governance.">
+<meta name="description" content="Request a QMS, EU MDR, FDA QMSR, or SaMD readiness assessment with NormiQ MedTech Consulting.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://normiqmed.com/about.html">
-<meta property="og:title" content="About | NormiQ MedTech Consulting">
-<meta property="og:description" content="Quality architecture, regulatory strategy, and SaMD engineering built as one operating discipline for medical device manufacturers.">
+<meta property="og:url" content="https://normiqmed.com/contact.html">
+<meta property="og:title" content="Contact | NormiQ MedTech Consulting">
+<meta property="og:description" content="Request a QMS, EU MDR, FDA QMSR, or SaMD readiness assessment with NormiQ MedTech Consulting.">
 <meta property="og:image" content="https://normiqmed.com/assets/hero-lab.png">
-<title>About | NormiQ MedTech Consulting</title>
+<title>Contact | NormiQ Medtech Consulting</title>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -49,117 +49,97 @@
 
 <section class="page-hero">
   <div class="container page-hero-content">
-    <div class="hero-kicker mono">ABOUT THE PRACTICE</div>
-    <h1>Quality architecture, regulatory strategy, and SaMD engineering—built as one discipline.</h1>
-    <p class="section-intro">NormiQ works with medical device and digital health manufacturers across the full compliance stack: ISO 13485 &amp; FDA QMSR quality systems, EU MDR &amp; 510(k) technical documentation, and IEC 62304 / AI lifecycle controls—built so engineering, clinical, and regulatory evidence never contradict each other.</p>
+    <div class="hero-kicker mono">GET IN TOUCH</div>
+    <h1>Start with an assessment.</h1>
+    <p class="section-intro">Describe your product, current regulatory status, and where the gaps are. A response follows within 24 hours.</p>
   </div>
 </section>
 
 <section>
   <div class="container">
-    <div class="section-header">
-      <h2>How the practice operates</h2>
-      <p>Four principles that keep quality, regulatory, and software teams aligned.</p>
-    </div>
-    <div class="expertise-grid">
-      <div class="expertise-card">
-        <div class="mono" style="color:var(--accent-bright); font-size:.85rem;">01</div>
-        <div>
-          <h3>Operational QMS integration</h3>
-          <p>Quality controls thread through design history files (DHF), CAPA effectiveness verification, change control, and supplier oversight—running inside daily operations rather than a binder maintained only for annual audits.</p>
-        </div>
+    <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:44px; align-items:start;">
+      <div class="form-panel">
+        <h3>Send an inquiry</h3>
+        <div class="success-message" id="successMessage">Thank you — your inquiry has been received. Expect a response within 24 hours.</div>
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="368f7a9e-cfb8-40e3-8022-d3f3596273a3">
+          <input type="hidden" name="subject" value="New NormiQ Consultation Inquiry">
+          <input type="hidden" name="from_name" value="NormiQ Website">
+          <div class="form-row" style="margin-bottom:22px;">
+            <div class="form-group">
+              <label for="firstName">First name *</label>
+              <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last name *</label>
+              <input type="text" id="lastName" name="lastName" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="company">Company name *</label>
+            <input type="text" id="company" name="company" required>
+          </div>
+          <div class="form-group">
+            <label for="country">Country *</label>
+            <select id="country" name="country" required>
+              <option value="">Select your country</option>
+              <option value="India">India</option>
+              <option value="United States">United States</option>
+              <option value="Germany">Germany</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="France">France</option>
+              <option value="Canada">Canada</option>
+              <option value="Australia">Australia</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+          <div class="checkbox-group form-group">
+            <label class="group-label">What are you interested in? *</label>
+            <div class="checkbox-item"><input type="checkbox" id="service1" name="services" value="Quality Management Systems (ISO 13485 / QMSR / MDSAP)"><label for="service1">Quality Management Systems (ISO 13485 / FDA QMSR / MDSAP)</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="service2" name="services" value="Regulatory & Technical Documentation (EU MDR / 510k)"><label for="service2">Regulatory &amp; Technical Documentation (EU MDR / 510(k))</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="service3" name="services" value="SaMD & AI Governance (IEC 62304 / Cybersecurity / PCCP)"><label for="service3">SaMD &amp; AI Governance (IEC 62304 / Cybersecurity / PCCP)</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="service4" name="services" value="Controlled-Document Templates (.docx)"><label for="service4">Controlled-Document Templates (.docx)</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="service5" name="services" value="Diagnostic Assessment"><label for="service5">Not sure yet — need a diagnostic assessment</label></div>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell us about your regulatory challenge *</label>
+            <textarea id="message" name="message" required placeholder="Describe your device class, target markets (US FDA / EU MDR), and current audit or submission timeline..."></textarea>
+          </div>
+          <div class="form-note">All information is confidential and used only to respond to this inquiry.</div>
+          <button type="submit" class="btn-submit">Send inquiry</button>
+        </form>
       </div>
-      <div class="expertise-card">
-        <div class="mono" style="color:var(--accent-bright); font-size:.85rem;">02</div>
-        <div>
-          <h3>Submission-grade regulatory rigor</h3>
-          <p>Technical documentation—GSPR matrices, ISO 14971 risk files, clinical evaluations (CEP/CER), and PMS/PSUR cycles—is structured to withstand Notified Body completeness checks and FDA premarket reviews without deficiency loops.</p>
-        </div>
-      </div>
-      <div class="expertise-card">
-        <div class="mono" style="color:var(--accent-bright); font-size:.85rem;">03</div>
-        <div>
-          <h3>SaMD &amp; AI engineering fluency</h3>
-          <p>Software lifecycle traceability under IEC 62304, SOUP governance, IEC 81001-5-1 cybersecurity SBOMs, and FDA Predetermined Change Control Plans (PCCP) are built to fit agile CI/CD and ML release workflows.</p>
-        </div>
-      </div>
-      <div class="expertise-card">
-        <div class="mono" style="color:var(--accent-bright); font-size:.85rem;">04</div>
-        <div>
-          <h3>Proportionate, inspection-tested scope</h3>
-          <p>Deliverables are sized to your device's actual risk profile and target markets—then stress-tested through internal audit simulation before a regulator or Notified Body ever reviews the file.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="why-section">
-  <div class="container">
-    <div class="section-header">
-      <h2>Practice governance &amp; client safeguards</h2>
-      <p>Built for manufacturers that require discretion, direct specialist execution, and audit-defensible work.</p>
-    </div>
-    <div class="checklist">
-      <div>
-        <span class="mark">01</span>
-        <div>
-          <strong>Confidentiality-first engagements</strong>
-          <p>Client product architectures, clinical data, and audit histories remain strictly confidential under mutual NDA—never published as marketing logos.</p>
+      <div class="info-panel">
+        <div class="info-block">
+          <h4>Response time</h4>
+          <p>Inquiries are answered within 24 hours on business days.</p>
+        </div>
+        <div class="info-block">
+          <h4>What happens next</h4>
+          <p>Your inquiry is reviewed directly, followed by a 30-minute consultation call to scope the engagement.</p>
+        </div>
+        <div class="info-block">
+          <h4>Email</h4>
+          <p><a href="mailto:info@normiqmed.com">info@normiqmed.com</a></p>
+        </div>
+        <div class="info-block">
+          <h4>Markets served</h4>
+          <p>United States (FDA) · European Union (MDR) · Global (MDSAP)</p>
+        </div>
+        <div class="info-block">
+          <h4>Availability</h4>
+          <p>Monday–Friday, 11:00 AM–10:00 PM IST</p>
         </div>
       </div>
-      <div>
-        <span class="mark">02</span>
-        <div>
-          <strong>Clause-traceable deliverables</strong>
-          <p>Every procedure, technical file section, and software/AI control is mapped directly to the standard clause or regulatory annex it satisfies.</p>
-        </div>
-      </div>
-      <div>
-        <span class="mark">03</span>
-        <div>
-          <strong>Ready-to-inspect documentation</strong>
-          <p>Review our documentation standards directly through our <a href="templates.html" style="color:var(--accent-bright);">controlled-document template packages</a> before starting a custom engagement.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="section-header">
-      <h2>Device profiles supported</h2>
-      <p>Structured across hardware, software, and AI-enabled medical technologies.</p>
-    </div>
-    <div class="standards-grid">
-      <div class="standard-box">
-        <span class="icon">CLASS I–III</span>
-        <p>Active &amp; Non-Active Devices</p>
-      </div>
-      <div class="standard-box">
-        <span class="icon">DIGITAL HEALTH</span>
-        <p>SaMD &amp; Connected Systems</p>
-      </div>
-      <div class="standard-box">
-        <span class="icon">AI / ML</span>
-        <p>AI-Enabled Diagnostics</p>
-      </div>
-      <div class="standard-box">
-        <span class="icon">SUPPLY CHAIN</span>
-        <p>OEM &amp; Contract Manufacturers</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="final-cta">
-  <div class="container">
-    <h2>A long-term partner, engaged well past clearance and certification.</h2>
-    <p>Engagements extend past the initial audit or submission—toward sustained operational and regulatory maturity.</p>
-    <div class="final-cta-buttons">
-      <a href="contact.html" class="btn btn-primary">Start a conversation</a>
-      <a href="templates.html" class="btn btn-secondary">Explore templates</a>
     </div>
   </div>
 </section>
@@ -177,14 +157,13 @@
           <span class="logo-divider"></span>
           <span class="logo-text">Normi<span class="q-accent">Q</span></span>
         </a>
-        <p style="margin-top:18px; max-width:32ch;">Independent quality systems, regulatory, and SaMD advisory for medical device manufacturers.</p>
+        <p style="margin-top:18px; max-width:32ch;">Independent regulatory and quality systems practice for medical device manufacturers.</p>
       </div>
       <div class="footer-section">
         <h4>Services</h4>
         <a href="services.html">QMS Architecture</a>
-        <a href="services.html">Regulatory &amp; Technical Files</a>
-        <a href="services.html">SaMD &amp; AI Governance</a>
-        <a href="templates.html">QMS Templates</a>
+        <a href="services.html">Digital &amp; AI Alignment</a>
+        <a href="services.html">Market Authorization</a>
       </div>
       <div class="footer-section">
         <h4>Company</h4>
@@ -217,6 +196,26 @@
       hamburger.classList.remove('active');
       mobileMenu.classList.remove('active');
     });
+  });
+  document.getElementById('contactForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+      const data = await res.json();
+      if(res.ok && data.success){
+        form.reset();
+        const sm = document.getElementById('successMessage');
+        if(sm) sm.style.display = 'block';
+        btn.textContent = 'Inquiry sent';
+        return;
+      }
+    } catch(err){}
+    btn.textContent = 'Send inquiry';
+    btn.disabled = false;
   });
 </script>
 </body>
