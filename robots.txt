@@ -1,4 +1,8 @@
 User-agent: *
+
 Allow: /
 
-Sitemap: https://neubiq.info/sitemap.xml
+
+
+Sitemap: https://normiqmed.com/sitemap.xml
+
