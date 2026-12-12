@@ -383,7 +383,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
 
 <footer>
   <div class="wrap footer-flex">
-    <div>&copy; 2026 NormiQ MedTech Consulting · regulatory@normiqmed.com</div>
+    <div>&copy; 2026 NormiQ MedTech Consulting · info@normiqmed.com</div>
     <div class="footer-links">
       <a href="https://normiqmed.com/services.html" style="text-decoration:none;">Services</a>
       <a href="https://normiqmed.com/resources.html" style="text-decoration:none;">Resources</a>
@@ -461,7 +461,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
       </div>
       <div class="act" style="margin-top:14px;">
         <a id="buyGmailLink" href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="sbtn spri" style="flex:1;">Send via Gmail</a>
-        <a id="buyMailtoLink" href="mailto:regulatory@normiqmed.com" class="sbtn" style="flex:1;">Open Email App</a>
+        <a id="buyMailtoLink" href="mailto:info@normiqmed.com" class="sbtn" style="flex:1;">Open Email App</a>
         <button type="button" id="buyCopyBtn" class="sbtn" style="flex:1;">Copy Details</button>
       </div>
       <button type="button" id="buyResetBtn" class="nav-link" style="margin-top:10px;padding-left:0;">Edit details</button>
@@ -508,7 +508,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
       </div>
       <div class="act" style="margin-top:14px;">
         <a id="reqGmailLink" href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="sbtn spri" style="flex:1;">Send via Gmail</a>
-        <a id="reqMailtoLink" href="mailto:regulatory@normiqmed.com" class="sbtn" style="flex:1;">Open Email App</a>
+        <a id="reqMailtoLink" href="mailto:info@normiqmed.com" class="sbtn" style="flex:1;">Open Email App</a>
         <button type="button" id="reqCopyBtn" class="sbtn" style="flex:1;">Copy Details</button>
       </div>
       <button type="button" id="reqResetBtn" class="nav-link" style="margin-top:10px;padding-left:0;">Edit request</button>
@@ -537,7 +537,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
       </div>
       <div>
         <div class="mono" style="font-size:.75rem;color:var(--ab);margin-bottom:4px;">3. MISSING FILE / RE-DELIVERY GUARANTEE</div>
-        <p>If you do not receive your template after completing payment (for example, due to a technical issue or email typo), email <strong style="color:var(--text);">regulatory@normiqmed.com</strong> with your payment confirmation and the email address you want the files sent to. We will verify your payment and re-send your template package within 24–48 hours (and no later than 7 days) at no extra cost.</p>
+        <p>If you do not receive your template after completing payment (for example, due to a technical issue or email typo), email <strong style="color:var(--text);">info@normiqmed.com</strong> with your payment confirmation and the email address you want the files sent to. We will verify your payment and re-send your template package within 24–48 hours (and no later than 7 days) at no extra cost.</p>
       </div>
       <div>
         <div class="mono" style="font-size:.75rem;color:var(--ab);margin-bottom:4px;">4. SINGLE-ORGANISATION LICENCE</div>
@@ -549,7 +549,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
       </div>
       <div>
         <div class="mono" style="font-size:.75rem;color:var(--ab);margin-bottom:4px;">6. CONTACT</div>
-        <p>For delivery support or licensing questions, contact <strong style="color:var(--text);">regulatory@normiqmed.com</strong>.</p>
+        <p>For delivery support or licensing questions, contact <strong style="color:var(--text);">info@normiqmed.com</strong>.</p>
       </div>
     </div>
   </div>
@@ -594,7 +594,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 36px;color:var(--muted);f
       </div>
       <div class="form-field" style="flex:2;min-width:220px;margin:0;">
         <label for="ownerEmailInput">Contact Email for Order Inquiries</label>
-        <input id="ownerEmailInput" type="email" value="regulatory@normiqmed.com">
+        <input id="ownerEmailInput" type="email" value="info@normiqmed.com">
       </div>
     </div>
     <div id="setupList" style="max-height:330px;overflow-y:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0;"></div>
@@ -683,7 +683,7 @@ const DEFAULT_CATALOG = [
   }
 ];
 
-const DEFAULT_CONFIG = { currency: "$", ownerEmail: "regulatory@normiqmed.com", overrides: {} };
+const DEFAULT_CONFIG = { currency: "$", ownerEmail: "info@normiqmed.com", overrides: {} };
 let config = loadConfig();
 let activeTab = 0;
 let searchQuery = "";
@@ -917,7 +917,7 @@ function renderCartModal(){
 
 function renderSetupModal(){
   document.getElementById("currencySelect").value = config.currency || "$";
-  document.getElementById("ownerEmailInput").value = config.ownerEmail || "regulatory@normiqmed.com";
+  document.getElementById("ownerEmailInput").value = config.ownerEmail || "info@normiqmed.com";
   const rows = [];
   DEFAULT_CATALOG.forEach(cat => {
     cat.bundles.forEach(b => rows.push(getEffectiveItem(b)));
@@ -934,7 +934,7 @@ function renderSetupModal(){
 
 function applySetupInputs(){
   config.currency = document.getElementById("currencySelect").value;
-  config.ownerEmail = document.getElementById("ownerEmailInput").value.trim() || "regulatory@normiqmed.com";
+  config.ownerEmail = document.getElementById("ownerEmailInput").value.trim() || "info@normiqmed.com";
   config.overrides = config.overrides || {};
   document.querySelectorAll("#setupList .setup-row").forEach(row => {
     const id = row.getAttribute("data-setup-id");
