@@ -1,1 +1,2447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://normiqmed.com/tools.html">
+<title>Free MedTech QA/RA Tools | NormiQ MedTech Consulting</title>
+<meta name="description" content="Free interactive MedTech QA/RA tools: FDA QMSR, EU MDR & 524B Readiness Scorecard, EU MDR Annex VIII Classifier & Standards Finder, ISO 2859-1 AQL Calculator, and ISO 14971 Risk Matrix.">
+<style>
+  :root {
+    --bg: #0A0B0D;
+    --panel: #121417;
+    --panel-raised: #16191D;
+    --panel-soft: #1B1F25;
+    --text: #E8EAEC;
+    --muted: #8B9298;
+    --line: #24282D;
+    --accent: #5B8DBE;
+    --accent-bright: #7AA9D6;
+    --accent-bg: rgba(91, 141, 190, 0.12);
+    --good: #34D399;
+    --good-bg: rgba(52, 211, 153, 0.12);
+    --warn: #FBBF24;
+    --warn-bg: rgba(251, 191, 36, 0.12);
+    --bad: #F87171;
+    --bad-bg: rgba(248, 113, 113, 0.12);
+    --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --radius: 10px;
+  }
 
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-bright); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .mono { font-family: var(--font-mono); }
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Navbar */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(10, 11, 13, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: 16px;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: none;
+  }
+  .logo:hover { text-decoration: none; }
+  .logo-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--line);
+  }
+  .q-accent { color: var(--accent-bright); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+  }
+  .nav-links a {
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-cta {
+    padding: 8px 14px;
+    background: var(--accent);
+    color: #0A0B0D !important;
+    border-radius: 6px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--accent-bright); }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px;
+    cursor: pointer;
+  }
+  .hamburger span {
+    width: 20px;
+    height: 2px;
+    background: var(--text);
+    display: block;
+  }
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    padding: 12px 20px 18px;
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    padding: 10px 0;
+    color: var(--text);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  /* Hero */
+  .hero {
+    padding: 44px 0 28px;
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(circle at top right, rgba(91, 141, 190, 0.08), transparent 50%);
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--accent-bright);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    line-height: 1.18;
+    max-width: 820px;
+  }
+  .hero p {
+    margin: 0 0 22px;
+    color: var(--muted);
+    max-width: 760px;
+    font-size: 1rem;
+  }
+
+  /* Top Tool Switcher */
+  .tool-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 8px;
+  }
+  @media (max-width: 760px) {
+    .tool-tabs { grid-template-columns: 1fr; }
+  }
+  .tool-tab {
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    font-family: inherit;
+  }
+  .tool-tab:hover {
+    border-color: var(--accent);
+    background: var(--panel-raised);
+  }
+  .tool-tab.active {
+    border-color: var(--accent-bright);
+    background: linear-gradient(180deg, rgba(91, 141, 190, 0.14), var(--panel-raised));
+  }
+  .tool-tab .tab-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-bright);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .tool-tab .tab-title {
+    font-weight: 600;
+    font-size: 1.02rem;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .tool-tab .tab-desc {
+    font-size: 0.84rem;
+    color: var(--muted);
+    display: block;
+  }
+
+  /* Main Workspace */
+  .workspace {
+    padding: 32px 0 64px;
+  }
+  .tool-panel { display: none; }
+  .tool-panel.active { display: block; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .card-raised {
+    background: var(--panel-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-head h2 {
+    margin: 0 0 4px;
+    font-size: 1.45rem;
+  }
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  /* Pill Switchers & Buttons */
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .pill-btn {
+    background: var(--panel-raised);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .pill-btn:hover { color: var(--text); border-color: var(--accent); }
+  .pill-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0A0B0D;
+    font-weight: 600;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .btn:hover { text-decoration: none; }
+  .btn-primary {
+    background: var(--accent);
+    color: #0A0B0D;
+  }
+  .btn-primary:hover { background: var(--accent-bright); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--line);
+  }
+  .btn-secondary:hover { border-color: var(--accent-bright); background: var(--panel-raised); }
+  .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+
+  /* Two-column Split */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .grid-equal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .grid-2, .grid-equal { grid-template-columns: 1fr; }
+  }
+
+  /* Scorecard Questions */
+  .q-item {
+    background: var(--panel-raised);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .q-clause {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-bright);
+    background: var(--accent-bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .q-domain {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .q-title {
+    font-weight: 600;
+    font-size: 0.96rem;
+    margin: 0 0 6px;
+  }
+  .q-audit {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .q-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  @media (max-width: 640px) {
+    .q-options { grid-template-columns: repeat(2, 1fr); }
+  }
+  .opt-btn {
+    padding: 8px 6px;
+    font-size: 0.78rem;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.12s;
+    text-align: center;
+  }
+  .opt-btn:hover { border-color: var(--accent); color: var(--text); }
+  .opt-btn.sel-3 { background: var(--good-bg); border-color: var(--good); color: var(--good); font-weight: 600; }
+  .opt-btn.sel-2 { background: var(--accent-bg); border-color: var(--accent-bright); color: var(--accent-bright); font-weight: 600; }
+  .opt-btn.sel-1 { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); font-weight: 600; }
+  .opt-btn.sel-0 { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); font-weight: 600; }
+
+  /* Sticky Summary */
+  .sticky-box {
+    position: sticky;
+    top: 82px;
+  }
+  .score-ring-wrap {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .score-badge {
+    min-width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 3px solid var(--accent-bright);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+  }
+  .score-badge .pct {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .score-badge .lbl {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+  .tier-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .tier-good { background: var(--good-bg); color: var(--good); }
+  .tier-accent { background: var(--accent-bg); color: var(--accent-bright); }
+  .tier-warn { background: var(--warn-bg); color: var(--warn); }
+  .tier-bad { background: var(--bad-bg); color: var(--bad); }
+
+  .bar-row { margin-bottom: 10px; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    height: 7px;
+    background: var(--bg);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--accent-bright);
+    transition: width 0.25s;
+  }
+
+  .gap-list {
+    margin-top: 14px;
+    max-height: 310px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .gap-item {
+    border-left: 3px solid var(--bad);
+    background: var(--bg);
+    padding: 9px 11px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+  }
+  .gap-item.mod { border-left-color: var(--warn); }
+  .gap-item strong { display: block; margin-bottom: 2px; }
+
+  /* Form Controls */
+  label.field-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+  select:focus, input:focus {
+    outline: none;
+    border-color: var(--accent-bright);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+  .check-item input { margin-top: 3px; accent-color: var(--accent-bright); }
+
+  /* Classifier Output */
+  .class-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+  .class-big {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--accent-bright);
+  }
+  .std-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .std-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 11px 12px;
+  }
+  .std-code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent-bright);
+    font-weight: 600;
+  }
+  .std-name {
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin: 2px 0;
+  }
+  .std-why {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* AQL Readouts */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+  }
+  @media (max-width: 640px) {
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .kpi-lbl {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Risk Matrix */
+  .matrix-wrap { overflow-x: auto; }
+  .risk-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    min-width: 340px;
+  }
+  .risk-matrix th, .risk-matrix td {
+    border: 1px solid var(--line);
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .risk-matrix th {
+    background: var(--bg);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .cell-low { background: rgba(52, 211, 153, 0.16); color: var(--good); }
+  .cell-med { background: rgba(251, 191, 36, 0.16); color: var(--warn); }
+  .cell-high { background: rgba(248, 113, 113, 0.2); color: var(--bad); }
+  .cell-count {
+    display: inline-block;
+    margin-left: 4px;
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 0 6px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  /* Data Table */
+  .table-wrap { overflow-x: auto; margin-top: 14px; }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    min-width: 680px;
+  }
+  table.data-table th, table.data-table td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.data-table th {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--panel-raised);
+    border: 1px solid var(--accent-bright);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: all 0.2s;
+    z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Guide Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 6, 8, 0.78);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 80;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--panel);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    max-width: 560px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .modal-close {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { color: var(--text); border-color: var(--accent-bright); }
+  .guide-steps {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .guide-steps li {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 0.88rem;
+  }
+  .guide-step-num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--accent-bright);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* Soft Gate Overlay Card */
+  .gate-card {
+    background: linear-gradient(180deg, rgba(91, 141, 190, 0.1), var(--bg));
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 22px;
+  }
+  .gate-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+  }
+  .gate-card p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .gate-blur {
+    filter: blur(5px);
+    user-select: none;
+    pointer-events: none;
+    opacity: 0.45;
+  }
+  .opt-log-bar {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+  }
+  @media (max-width: 720px) {
+    .opt-log-bar { grid-template-columns: 1fr; }
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 36px 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .footer-links a { color: var(--muted); }
+  .footer-links a:hover { color: var(--text); }
+
+  @media print {
+    .navbar, .tool-tabs, .pill-row, .no-print, footer { display: none !important; }
+    body { background: #fff; color: #111; }
+    .card, .card-raised, .q-item { border-color: #ccc; background: #fff; color: #111; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="https://normiqmed.com/" class="logo">
+      <svg width="28" height="28" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="17" cy="17" r="13.5" stroke="#7AA9D6" stroke-width="1.6"/>
+        <line x1="17" y1="1.5" x2="17" y2="8" stroke="#7AA9D6" stroke-width="1.6"/>
+        <circle cx="17" cy="17" r="2.6" fill="#7AA9D6"/>
+      </svg>
+      <span class="logo-divider"></span>
+      <span>Normi<span class="q-accent">Q</span></span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="https://normiqmed.com/services.html">Services</a></li>
+      <li><a href="https://normiqmed.com/templates.html">Templates</a></li>
+      <li><a href="https://normiqmed.com/tools.html" class="active">Free Tools</a></li>
+      <li><a href="https://normiqmed.com/approach.html">Approach</a></li>
+      <li><a href="https://normiqmed.com/resources.html">Resources</a></li>
+      <li><a href="https://normiqmed.com/about.html">About</a></li>
+      <li><a href="https://normiqmed.com/contact.html" class="nav-cta">Book Consultation</a></li>
+    </ul>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="https://normiqmed.com/services.html">Services</a>
+    <a href="https://normiqmed.com/templates.html">Templates</a>
+    <a href="https://normiqmed.com/tools.html">Free Tools</a>
+    <a href="https://normiqmed.com/approach.html">Approach</a>
+    <a href="https://normiqmed.com/resources.html">Resources</a>
+    <a href="https://normiqmed.com/about.html">About</a>
+    <a href="https://normiqmed.com/contact.html">Book Consultation</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="kicker">INTERACTIVE QA/RA WORKBENCH · US FDA &amp; EU MDR</div>
+    <h1>Practitioner-grade QA/RA diagnostic tools—built for real audit prep.</h1>
+    <p>Run a clause-level readiness self-audit across FDA QMSR, EU MDR, or FDA Section 524B; classify devices under EU MDR Annex VIII with tailored standards mapping; or calculate ISO 2859-1 AQL sample plans and ISO 14971 risk matrices locally in your browser.</p>
+
+    <div class="tool-tabs" role="tablist">
+      <button class="tool-tab active" data-tool="scorecard" role="tab" aria-selected="true">
+        <span class="tab-num">01 / READINESS SCORECARD</span>
+        <span class="tab-title">FDA QMSR, EU MDR &amp; 524B Audit</span>
+        <span class="tab-desc">Clause-weighted gap diagnostics with auditor sampling checks and template mapping.</span>
+      </button>
+      <button class="tool-tab" data-tool="classifier" role="tab" aria-selected="false">
+        <span class="tab-num">02 / ANNEX VIII CLASSIFIER</span>
+        <span class="tab-title">EU MDR Class &amp; Standards Finder</span>
+        <span class="tab-desc">Interactive Rules 1–22 decision tree, conformity route, PSUR cadence &amp; AI/SaMD rules.</span>
+      </button>
+      <button class="tool-tab" data-tool="calculators" role="tab" aria-selected="false">
+        <span class="tab-num">03 / QA &amp; RISK CALCULATORS</span>
+        <span class="tab-title">ISO 2859-1 AQL &amp; ISO 14971 Matrix</span>
+        <span class="tab-desc">Normal single-sampling plan lookup with arrow rules + 5×5 risk worksheet with CSV export.</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="workspace">
+  <div class="container">
+
+    <!-- ==================== TOOL 1: READINESS SCORECARD ==================== -->
+    <section id="panel-scorecard" class="tool-panel active">
+      <div class="section-head">
+        <div>
+          <h2>Regulatory Readiness Scorecard</h2>
+          <p>Select a regulatory framework and score each control against what an FDA investigator or Notified Body reviewer actually samples.</p>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm guide-btn" data-guide="scorecard">? How to Use</button>
+          <button class="btn btn-secondary btn-sm" id="sc-reset">Reset Answers</button>
+          <button class="btn btn-secondary btn-sm" id="sc-copy">Copy Gap Summary</button>
+          <button class="btn btn-primary btn-sm" id="sc-print">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div class="pill-row" id="sc-frameworks">
+        <button class="pill-btn active" data-fw="qmsr">FDA QMSR (21 CFR 820 + ISO 13485:2016)</button>
+        <button class="pill-btn" data-fw="mdr">EU MDR (2017/745) Tech File &amp; PMS</button>
+        <button class="pill-btn" data-fw="cyber">FDA Section 524B &amp; SaMD/AI Governance</button>
+      </div>
+
+      <div class="grid-2">
+        <div id="sc-questions"></div>
+
+        <aside class="sticky-box card">
+          <div class="score-ring-wrap">
+            <div class="score-badge">
+              <span class="pct" id="sc-pct">0%</span>
+              <span class="lbl">READINESS</span>
+            </div>
+            <div>
+              <span class="tier-pill tier-bad" id="sc-tier">Not Assessed</span>
+              <div style="font-size:0.88rem; font-weight:600;" id="sc-fw-title">FDA QMSR</div>
+              <div style="font-size:0.8rem; color:var(--muted);" id="sc-counts">0 of 12 controls scored</div>
+            </div>
+          </div>
+
+          <div style="font-size:0.8rem; font-weight:600; color:var(--muted); margin-bottom:8px;">DOMAIN BREAKDOWN</div>
+          <div id="sc-domains"></div>
+
+          <div style="font-size:0.8rem; font-weight:600; color:var(--muted); margin-top:16px; margin-bottom:6px;">PRIORITIZED GAPS &amp; REMEDIATION</div>
+          <div class="gap-list" id="sc-gaps"></div>
+
+          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:8px;">
+            <a href="https://normiqmed.com/templates.html" class="btn btn-primary">Browse Matching .docx Templates</a>
+            <a href="https://normiqmed.com/contact.html" class="btn btn-secondary">Request a Pre-Audit Gap Review</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 2: EU MDR CLASSIFIER ==================== -->
+    <section id="panel-classifier" class="tool-panel">
+      <div class="section-head">
+        <div>
+          <h2>EU MDR Classification Engine (Annex VIII + MDCG 2021-24)</h2>
+          <p>Answer plain-English product &amp; clinical questions—the engine evaluates all 22 Annex VIII rules, applies Implementing Rule 3.5 (strictest rule wins), and outputs your class, governing rule, conformity route, and Annex II rationale.</p>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm guide-btn" data-guide="classifier">? How to Use</button>
+          <button class="btn btn-secondary btn-sm preset-clf" data-preset="samd_stroke">Preset: AI Stroke Triage SaMD</button>
+          <button class="btn btn-secondary btn-sm preset-clf" data-preset="catheter">Preset: Vascular Catheter</button>
+          <button class="btn btn-secondary btn-sm preset-clf" data-preset="forceps">Preset: Reusable Forceps</button>
+          <button class="btn btn-secondary btn-sm preset-clf" data-preset="bloodbag">Preset: Blood Bag</button>
+          <button class="btn btn-secondary btn-sm preset-clf" data-preset="ab_cement">Preset: Antibiotic Bone Cement</button>
+        </div>
+      </div>
+
+      <div class="grid-equal">
+        <div class="card">
+          <div style="margin-bottom:14px;">
+            <label class="field-label" for="clf-nature">1. Primary Product Nature &amp; Mode of Action</label>
+            <select id="clf-nature">
+              <option value="non_invasive">Non-Invasive (intact/injured skin, or channels/stores liquids/gases)</option>
+              <option value="orifice">Invasive — Body Orifice (mouth, nose, ear, urethra, etc., non-surgical)</option>
+              <option value="surgical">Surgically Invasive / Implantable (penetrates body surface or implanted)</option>
+              <option value="active">Active Hardware (powered electrical, energy, imaging, monitoring, or pump)</option>
+              <option value="samd">Standalone Software / SaMD (MDSW per MDCG 2019-11)</option>
+            </select>
+          </div>
+
+          <!-- Dynamic Sub-Panel: Non-Invasive -->
+          <div id="clf-grp-non_invasive" class="clf-group" style="margin-bottom:14px;">
+            <label class="field-label" for="clf-ni-func">2. Non-Invasive Function / Contact Surface</label>
+            <select id="clf-ni-func">
+              <option value="intact">Intact skin only or no direct patient contact (e.g., gel, bed, wheelchair)</option>
+              <option value="channel_std">Channels/stores liquids or gases (not connected to active IIa+)</option>
+              <option value="channel_active">Channels/stores liquids/gases &amp; connectable to active Class IIa+ device</option>
+              <option value="blood_bag">Blood bag or channels blood/body liquids for infusion</option>
+              <option value="modify_filt">Modifies biological/chemical composition via filtration, centrifugation, or gas/heat exchange</option>
+              <option value="modify_infuse">Modifies composition of blood/liquids intended for infusion/implantation (e.g., dialysis)</option>
+              <option value="organ_perf">Substance/mixture for transport, perfusion, or storage of organs for transplantation</option>
+              <option value="wound_mech">Injured skin/mucosa: mechanical barrier, compression, or exudate absorption</option>
+              <option value="wound_micro">Injured skin/mucosa: manages wound micro-environment</option>
+              <option value="wound_dermis">Injured skin/mucosa: breached dermis healing only by secondary intent</option>
+            </select>
+          </div>
+
+          <!-- Dynamic Sub-Panel: Body Orifice -->
+          <div id="clf-grp-orifice" class="clf-group" style="display:none; margin-bottom:14px;">
+            <div class="form-grid" style="margin-bottom:0;">
+              <div>
+                <label class="field-label" for="clf-or-dur">2. Continuous Duration of Use</label>
+                <select id="clf-or-dur">
+                  <option value="transient">Transient (&lt; 60 minutes)</option>
+                  <option value="short">Short-term (60 minutes – 30 days)</option>
+                  <option value="long">Long-term (&gt; 30 days)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="clf-or-site">3. Anatomical Site / Connection</label>
+                <select id="clf-or-site">
+                  <option value="standard">Standard body orifice (urethra, GI, etc.)</option>
+                  <option value="oral_ear_nasal">Oral cavity, ear canal, or nasal cavity only (not absorbed)</option>
+                  <option value="active_conn">Connected to an active Class IIa or higher device</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Sub-Panel: Surgically Invasive / Implantable -->
+          <div id="clf-grp-surgical" class="clf-group" style="display:none; margin-bottom:14px;">
+            <div style="margin-bottom:10px;">
+              <label class="field-label" for="clf-su-dur">2. Duration / Implant Status</label>
+              <select id="clf-su-dur">
+                <option value="transient">Transient (&lt; 60 minutes)</option>
+                <option value="short">Short-term (60 minutes – 30 days)</option>
+                <option value="long">Long-term (&gt; 30 days) or Implantable</option>
+              </select>
+            </div>
+            <label class="field-label">3. Surgical / Implant Risk Modifiers</label>
+            <div class="check-group">
+              <label class="check-item"><input type="checkbox" id="su-ccs"><span>Direct contact with Heart, Central Circulatory System (CCS), or Central Nervous System (CNS)</span></label>
+              <label class="check-item"><input type="checkbox" id="su-reusable"><span>Reusable surgical instrument (transient use only, Rule 6 exception)</span></label>
+              <label class="check-item"><input type="checkbox" id="su-bio"><span>Biological effect, wholly/mainly absorbed, chemical change, or administers medicinal products</span></label>
+              <label class="check-item"><input type="checkbox" id="su-dental"><span>Placed in teeth / dental filling / crown / orthodontic brace (non-active)</span></label>
+              <label class="check-item"><input type="checkbox" id="su-highimpl"><span>Joint replacement, spinal disc, breast implant, surgical mesh, or active implantable</span></label>
+            </div>
+          </div>
+
+          <!-- Dynamic Sub-Panel: Active Hardware -->
+          <div id="clf-grp-active" class="clf-group" style="display:none; margin-bottom:14px;">
+            <label class="field-label" for="clf-ac-func">2. Active Hardware Function &amp; Hazard Profile</label>
+            <select id="clf-ac-func">
+              <option value="ther_std">Therapeutic — administers/exchanges energy (non-hazardous, e.g., physiotherapy ultrasound)</option>
+              <option value="ther_haz">Therapeutic — potentially hazardous energy (e.g., lung ventilator, surgical laser, defibrillator)</option>
+              <option value="ther_impl_ctrl">Controls/monitors active implantable OR emits ionizing radiation for therapy</option>
+              <option value="diag_std">Diagnostic/monitoring — routine physiological (e.g., ECG, pulse ox, diagnostic ultrasound)</option>
+              <option value="diag_vital">Diagnostic/monitoring — vital physiological parameters in immediate danger (ICU/anesthesia)</option>
+              <option value="diag_xray">Diagnostic X-ray / ionizing radiation imaging or recording (Rule 10 / Rule 17)</option>
+              <option value="sub_std">Administers/removes substances (non-hazardous, e.g., suction pump)</option>
+              <option value="sub_haz">Administers/removes substances in a potentially hazardous way (e.g., infusion pump, anesthesia)</option>
+              <option value="closed_loop">Closed-loop active therapeutic with integrated diagnostic control (Rule 22, e.g., AED, automated insulin)</option>
+              <option value="other_active">Other active device (e.g., examination lamp, powered wheelchair, Rule 13)</option>
+            </select>
+          </div>
+
+          <!-- Dynamic Sub-Panel: Standalone Software / SaMD -->
+          <div id="clf-grp-samd" class="clf-group" style="display:none; margin-bottom:14px;">
+            <label class="field-label" for="clf-sw-impact">2. Clinical Decision / Monitoring Impact (Rule 11 &amp; MDCG 2019-11)</label>
+            <select id="clf-sw-impact">
+              <option value="death">Decisions may cause death or an irreversible deterioration of a person's state of health</option>
+              <option value="serious">Decisions may cause serious deterioration of health or a surgical intervention (or vital parameter monitoring in immediate danger)</option>
+              <option value="standard">Provides information used for diagnosis/therapeutic decisions or monitors physiological processes</option>
+              <option value="admin">Medical device software not informing diagnosis/therapy or monitoring (e.g., validated fertility/conception calculator)</option>
+            </select>
+          </div>
+
+          <label class="field-label">Cross-Cutting Special Rules (Rules 14–22) &amp; Attributes</label>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" id="sp-r14"><span><strong>Rule 14:</strong> Incorporates an ancillary medicinal substance (or human blood/plasma derivative)</span></label>
+            <label class="check-item"><input type="checkbox" id="sp-r15"><span><strong>Rule 15:</strong> Used for contraception or prevention of STIs (check implantable above if IUD)</span></label>
+            <label class="check-item"><input type="checkbox" id="sp-r16"><span><strong>Rule 16:</strong> Specifically intended for disinfecting, cleaning, or sterilizing invasive devices / contact lenses</span></label>
+            <label class="check-item"><input type="checkbox" id="sp-r18"><span><strong>Rule 18:</strong> Utilizes non-viable human or animal tissues/cells/derivatives (beyond intact skin)</span></label>
+            <label class="check-item"><input type="checkbox" id="sp-r19"><span><strong>Rule 19:</strong> Incorporates nanomaterials with medium or high potential for internal exposure</span></label>
+            <label class="check-item"><input type="checkbox" id="sp-r21"><span><strong>Rule 21:</strong> Substance-based device introduced via orifice/skin &amp; systemically absorbed</span></label>
+            <label class="check-item"><input type="checkbox" id="mod-sterile"><span><strong>Supplied Sterile (Is)</strong> — Triggers NB review of sterility if Class I</span></label>
+            <label class="check-item"><input type="checkbox" id="mod-measuring"><span><strong>Measuring Function (Im)</strong> — Triggers NB review of metrology if Class I</span></label>
+            <label class="check-item"><input type="checkbox" id="mod-connected"><span><strong>Connected / Wireless / Cloud</strong> — Triggers IEC 81001-5-1 &amp; FDA 524B</span></label>
+            <label class="check-item"><input type="checkbox" id="mod-ai"><span><strong>AI / ML Model</strong> — Triggers EU AI Act High-Risk &amp; ISO/IEC 42001</span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <!-- Soft Gate (shown until Name + Company entered once per session) -->
+          <div id="clf-gate" class="gate-card">
+            <div class="mono" style="font-size:0.74rem; color:var(--accent-bright); margin-bottom:4px;">RESULT READY · 1-STEP UNLOCK</div>
+            <h3>View your EU MDR classification &amp; rule rationale</h3>
+            <p>No account or login required. Enter your name and company to unlock the full Annex VIII result, rule trace, and conformity route for this session. Add an email if you also want a formatted copy sent to your inbox.</p>
+            <div class="form-grid" style="margin-bottom:10px;">
+              <div>
+                <label class="field-label" for="gate-name">Your Name <span style="color:var(--bad);">*</span></label>
+                <input type="text" id="gate-name" placeholder="e.g., Priya Nair">
+              </div>
+              <div>
+                <label class="field-label" for="gate-company">Company / Product Name <span style="color:var(--bad);">*</span></label>
+                <input type="text" id="gate-company" placeholder="e.g., Acme MedTech">
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label class="field-label" for="gate-email">Email <span style="color:var(--muted); font-weight:400;">(optional — get the formatted rationale emailed to you)</span></label>
+              <input type="text" id="gate-email" placeholder="you@company.com">
+            </div>
+            <label class="check-item" style="margin-bottom:12px; font-size:0.8rem; padding:8px 10px;">
+              <input type="checkbox" id="gate-consent" checked>
+              <span>OK to log this classification check with NormiQ per the <a href="https://normiqmed.com/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+            </label>
+            <button class="btn btn-primary" id="gate-submit" style="width:100%;">Show My Classification Result</button>
+          </div>
+
+          <!-- Unlocked Live Result -->
+          <div id="clf-unlocked" style="display:none;">
+            <div class="class-banner">
+            <div>
+              <div class="mono" style="font-size:0.75rem; color:var(--muted);">ESTIMATED EU MDR CLASSIFICATION</div>
+              <div class="class-big" id="clf-class-out">Class I</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono" style="font-size:0.78rem; color:var(--accent-bright);" id="clf-rule-out">Annex VIII, Rule 1</div>
+              <div style="font-size:0.8rem; color:var(--muted);" id="clf-nb-out">Self-Declaration (No NB)</div>
+            </div>
+          </div>
+
+          <div style="font-size:0.88rem; margin-bottom:12px;" id="clf-rationale"></div>
+
+          <div class="card-raised" style="margin-bottom:14px;">
+            <div class="mono" style="font-size:0.72rem; color:var(--muted); margin-bottom:6px;">RULE EVALUATION TRACE (IMPLEMENTING RULE 3.5)</div>
+            <div id="clf-trace" style="font-size:0.82rem; display:flex; flex-direction:column; gap:4px;"></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+            <div class="card-raised">
+              <div class="mono" style="font-size:0.72rem; color:var(--muted);">CONFORMITY ROUTE</div>
+              <div style="font-size:0.84rem; font-weight:600; margin-top:4px;" id="clf-route"></div>
+            </div>
+            <div class="card-raised">
+              <div class="mono" style="font-size:0.72rem; color:var(--muted);">PMS / PSUR CADENCE</div>
+              <div style="font-size:0.84rem; font-weight:600; margin-top:4px;" id="clf-psur"></div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.8rem; font-weight:600; color:var(--muted);">APPLICABLE STANDARDS &amp; GUIDANCE</span>
+            <button class="btn btn-secondary btn-sm" id="clf-copy">Copy Annex II Rationale</button>
+          </div>
+          <div class="std-grid" id="clf-standards"></div>
+
+          <p style="font-size:0.76rem; color:var(--muted); margin:14px 0 0;">
+            Grounded in Regulation (EU) 2017/745 Annex VIII, MDCG 2021-24 Rev.1, and MDCG 2019-11. Under Implementing Rule 3.5, if multiple rules apply, the strictest rule resulting in the highest classification governs.
+          </p>
+        
+            <div class="opt-log-bar" style="margin-top:14px;">
+              <div>
+                <label class="field-label" for="clf-email-after">Want this updated rationale emailed?</label>
+                <input type="text" id="clf-email-after" placeholder="you@company.com">
+              </div>
+              <div style="font-size:0.78rem; color:var(--muted); padding-bottom:10px;" id="clf-user-badge">Unlocked</div>
+              <button class="btn btn-secondary btn-sm" id="clf-send-email" style="height:39px;">Email Rationale</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOL 3: QA/RA CALCULATORS ==================== -->
+    <section id="panel-calculators" class="tool-panel">
+      <div class="section-head">
+        <div>
+          <h2>QA/RA Engineering Calculators</h2>
+          <p>Switch between ISO 2859-1 / ANSI/ASQ Z1.4 acceptance sampling and an interactive ISO 14971 risk evaluation worksheet.</p>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm guide-btn" data-guide="calculators">? How to Use</button>
+        </div>
+      </div>
+
+      <div class="pill-row" id="calc-subtabs">
+        <button class="pill-btn active" data-calc="aql">ISO 2859-1 AQL Sample Size Calculator</button>
+        <button class="pill-btn" data-calc="risk">ISO 14971 Risk Matrix &amp; FMEA Worksheet</button>
+      </div>
+
+      <!-- 3A: AQL Calculator -->
+      <div id="calc-aql" class="card">
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="aql-lot">Lot / Batch Size (Units)</label>
+            <input type="number" id="aql-lot" min="2" max="5000000" value="1200">
+          </div>
+          <div>
+            <label class="field-label" for="aql-level">Inspection Level</label>
+            <select id="aql-level">
+              <option value="I">General Level I (Reduced)</option>
+              <option value="II" selected>General Level II (Standard)</option>
+              <option value="III">General Level III (Tightened / High)</option>
+              <option value="S1">Special Level S-1</option>
+              <option value="S2">Special Level S-2</option>
+              <option value="S3">Special Level S-3</option>
+              <option value="S4">Special Level S-4</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="aql-val">Acceptance Quality Limit (AQL %)</label>
+            <select id="aql-val">
+              <option value="0.065">0.065 (Critical / Zero-Defect)</option>
+              <option value="0.10">0.10</option>
+              <option value="0.15">0.15</option>
+              <option value="0.25">0.25</option>
+              <option value="0.40">0.40</option>
+              <option value="0.65" selected>0.65 (Major Medical)</option>
+              <option value="1.0">1.0</option>
+              <option value="1.5">1.5 (Minor / Visual)</option>
+              <option value="2.5">2.5</option>
+              <option value="4.0">4.0</option>
+              <option value="6.5">6.5</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pill-row" style="margin-bottom:8px;">
+          <button class="pill-btn aql-preset" data-lot="45">Lot: 45</button>
+          <button class="pill-btn aql-preset" data-lot="250">Lot: 250</button>
+          <button class="pill-btn aql-preset" data-lot="1200">Lot: 1,200</button>
+          <button class="pill-btn aql-preset" data-lot="5000">Lot: 5,000</button>
+          <button class="pill-btn aql-preset" data-lot="25000">Lot: 25,000</button>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-val" id="aql-code-out">J</div>
+            <div class="kpi-lbl">Code Letter (Table I)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="aql-n-out">80</div>
+            <div class="kpi-lbl">Sample Size (n)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" style="color:var(--good);" id="aql-ac-out">1</div>
+            <div class="kpi-lbl">Accept (Ac)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" style="color:var(--bad);" id="aql-re-out">2</div>
+            <div class="kpi-lbl">Reject (Re)</div>
+          </div>
+        </div>
+
+        <div class="card-raised" id="aql-note" style="font-size:0.88rem;"></div>
+        <div class="opt-log-bar">
+          <div>
+            <label class="field-label" for="aql-opt-name">Name <span style="color:var(--muted); font-weight:400;">(optional)</span></label>
+            <input type="text" id="aql-opt-name" placeholder="Optional">
+          </div>
+          <div>
+            <label class="field-label" for="aql-opt-company">Company <span style="color:var(--muted); font-weight:400;">(optional)</span></label>
+            <input type="text" id="aql-opt-company" placeholder="Optional">
+          </div>
+          <button class="btn btn-secondary btn-sm" id="aql-save-log" style="height:39px;">Log Sample Plan</button>
+        </div>
+      </div>
+
+      <!-- 3B: ISO 14971 Risk Matrix -->
+      <div id="calc-risk" class="card" style="display:none;">
+        <div class="grid-equal" style="margin-bottom:20px;">
+          <div>
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Add Hazard / Failure Mode</h3>
+            <div class="form-grid" style="margin-bottom:10px;">
+              <div>
+                <label class="field-label" for="rk-hazard">Hazard / Hazardous Situation</label>
+                <input type="text" id="rk-hazard" placeholder="e.g., Incorrect dose calculation">
+              </div>
+              <div>
+                <label class="field-label" for="rk-harm">Potential Harm</label>
+                <input type="text" id="rk-harm" placeholder="e.g., Overdose / tissue injury">
+              </div>
+            </div>
+            <div class="form-grid" style="margin-bottom:10px;">
+              <div>
+                <label class="field-label" for="rk-pre-s">Pre-Mitigation Severity (1–5)</label>
+                <select id="rk-pre-s">
+                  <option value="1">1 — Negligible</option>
+                  <option value="2">2 — Minor</option>
+                  <option value="3">3 — Serious</option>
+                  <option value="4" selected>4 — Critical</option>
+                  <option value="5">5 — Catastrophic</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="rk-pre-p">Pre-Mitigation Probability (1–5)</label>
+                <select id="rk-pre-p">
+                  <option value="1">1 — Improbable</option>
+                  <option value="2">2 — Remote</option>
+                  <option value="3" selected>3 — Occasional</option>
+                  <option value="4">4 — Probable</option>
+                  <option value="5">5 — Frequent</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label class="field-label" for="rk-control">Risk Control Measure (ISO 14971 §7.1 Priority)</label>
+              <input type="text" id="rk-control" placeholder="e.g., Inherent range check + hard interlock">
+            </div>
+            <div class="form-grid" style="margin-bottom:12px;">
+              <div>
+                <label class="field-label" for="rk-post-s">Post-Mitigation Severity (1–5)</label>
+                <select id="rk-post-s">
+                  <option value="1">1 — Negligible</option>
+                  <option value="2">2 — Minor</option>
+                  <option value="3">3 — Serious</option>
+                  <option value="4" selected>4 — Critical</option>
+                  <option value="5">5 — Catastrophic</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="rk-post-p">Post-Mitigation Probability (1–5)</label>
+                <select id="rk-post-p">
+                  <option value="1" selected>1 — Improbable</option>
+                  <option value="2">2 — Remote</option>
+                  <option value="3">3 — Occasional</option>
+                  <option value="4">4 — Probable</option>
+                  <option value="5">5 — Frequent</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="rk-add">Add Hazard Row</button>
+              <button class="btn btn-secondary btn-sm" id="rk-export">Export CSV</button>
+              <button class="btn btn-secondary btn-sm" id="rk-reset">Restore Samples</button>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Post-Mitigation 5×5 Risk Matrix</h3>
+            <div class="matrix-wrap">
+              <table class="risk-matrix" id="rk-matrix"></table>
+            </div>
+            <p style="font-size:0.76rem; color:var(--muted); margin:8px 0 0;">
+              Thresholds: Score 1–4 <span style="color:var(--good);">Acceptable</span> · 5–10 <span style="color:var(--warn);">ALARP / Review</span> · 12–25 <span style="color:var(--bad);">Unacceptable</span>.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Hazard / Situation</th>
+                <th>Harm</th>
+                <th>Pre (S×P)</th>
+                <th>Risk Control</th>
+                <th>Post (S×P)</th>
+                <th>Residual Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rk-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div>© 2026 NormiQ MedTech Consulting · <a href="mailto:info@normiqmed.com">info@normiqmed.com</a></div>
+    <div class="footer-links">
+      <a href="https://normiqmed.com/services.html">Services</a>
+      <a href="https://normiqmed.com/templates.html">Templates</a>
+      <a href="https://normiqmed.com/privacy.html">Privacy</a>
+      <a href="https://normiqmed.com/terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div class="mono" style="font-size:0.74rem; color:var(--accent-bright);" id="guide-kicker">STEP-BY-STEP GUIDE</div>
+        <h3 style="margin:4px 0 0; font-size:1.2rem;" id="guide-title">How to Use This Tool</h3>
+      </div>
+      <button class="modal-close" id="guide-close" aria-label="Close guide">×</button>
+    </div>
+    <p style="margin:0; font-size:0.9rem; color:var(--muted);" id="guide-intro"></p>
+    <ol class="guide-steps" id="guide-steps"></ol>
+    <div style="font-size:0.82rem; color:var(--muted); background:var(--panel-raised); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:14px;" id="guide-tip"></div>
+    <div style="display:flex; justify-content:flex-end;">
+      <button class="btn btn-primary btn-sm" id="guide-ok">Got it, let's start</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  // === LEAD LOGGER CONFIGURATION ===
+  // Paste your deployed Google Apps Script Web App URL below (ends in /exec).
+  // Until pasted, submissions still deliver to info@normiqmed.com via Web3Forms.
+  var SHEET_WEBHOOK_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+  var WEB3FORMS_KEY = "368f7a9e-cfb8-40e3-8022-d3f3596273a3";
+
+  var LEAD_USER = { unlocked: false, name: "", company: "", email: "" };
+  try {
+    var savedLead = sessionStorage.getItem("normiq_lead_user");
+    if (savedLead) {
+      var parsed = JSON.parse(savedLead);
+      if (parsed && parsed.name && parsed.company) LEAD_USER = parsed;
+    }
+  } catch (e) {}
+
+  function sendLeadEvent(payload) {
+    var hasWebhook = SHEET_WEBHOOK_URL && SHEET_WEBHOOK_URL.indexOf("https://script.google.com/") === 0;
+    if (hasWebhook) {
+      try {
+        fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(function() {});
+      } catch (e) {}
+    }
+    // Backup delivery to info@normiqmed.com via Web3Forms
+    try {
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: "[NormiQ Tool] " + payload.tool + " — " + (payload.company || "Anonymous"),
+          from_name: "NormiQ Free Tools",
+          name: payload.name || "Not provided",
+          company: payload.company || "Not provided",
+          email: payload.email || "not-provided@normiqmed.com",
+          tool: payload.tool,
+          result: payload.class_or_score,
+          rule: payload.rule_or_framework,
+          inputs: payload.inputs_summary,
+          rationale: payload.rationale_or_details
+        })
+      }).catch(function() {});
+    } catch (e) {}
+  }
+
+  // Mobile menu
+  var ham = document.getElementById("hamburger");
+  var mob = document.getElementById("mobileMenu");
+  if (ham && mob) {
+    ham.addEventListener("click", function() {
+      mob.classList.toggle("open");
+    });
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(function() {
+      t.classList.remove("show");
+    }, 2600);
+  }
+
+  // Step-by-step Guide Modal
+  var GUIDES = {
+    scorecard: {
+      kicker: "TOOL 01 · READINESS SCORECARD",
+      title: "How to Run Your Readiness Self-Audit",
+      intro: "Check how ready your QMS or technical file is before an FDA inspection or EU Notified Body review.",
+      steps: [
+        { t: "Step 1 — Pick your regulation", d: "Choose FDA QMSR, EU MDR Tech File, or FDA Section 524B Cybersecurity using the blue tabs at the top." },
+        { t: "Step 2 — Score each item honestly", d: "Read the 'Auditor check' note on each question and click Audit-Ready, Draft/Partial, Ad-Hoc, or Missing." },
+        { t: "Step 3 — Review your weak spots", d: "Look at the right-hand panel: your overall % score, domain bars, and red/yellow action list update live." },
+        { t: "Step 4 — Save or share your gap list", d: "Click 'Copy Gap Summary' to paste into an email/doc, or 'Print / Save PDF' to keep a clean record." }
+      ],
+      tip: "Tip: Focus first on any item marked 'Missing' (red) with a 1.3x–1.5x weight—these are the top reasons audits fail."
+    },
+    classifier: {
+      kicker: "TOOL 02 · EU MDR CLASSIFIER",
+      title: "How to Classify Your Medical Device",
+      intro: "Find your EU MDR risk class (Class I to Class III) by answering plain questions about your product—no need to memorize Annex VIII rules.",
+      steps: [
+        { t: "Step 1 — Choose what your product is", d: "Select whether it is Non-Invasive, Body Orifice, Surgically Invasive/Implant, Active Hardware, or Standalone Software (SaMD)." },
+        { t: "Step 2 — Pick duration and clinical impact", d: "Answer the follow-up dropdowns (such as how long it stays in the body or how serious a wrong software result could be)." },
+        { t: "Step 3 — Check any special features", d: "Tick boxes if your device is sterile, has a measuring function, contains drugs/nanomaterials, or uses AI/wireless." },
+        { t: "Step 4 — Copy your rationale", d: "Read your Class, Governing Rule, and PSUR cadence on the right, then click 'Copy Annex II Rationale' for your technical file." }
+      ],
+      tip: "Tip: Not sure where to start? Click one of the 5 'Preset' buttons at the top right to see real MDCG 2021-24 examples."
+    },
+    calculators: {
+      kicker: "TOOL 03 · QA/RA CALCULATORS",
+      title: "How to Use the AQL & Risk Calculators",
+      intro: "Use these two everyday QA/RA tools for incoming/final lot inspection and ISO 14971 hazard scoring.",
+      steps: [
+        { t: "Step 1 — Pick AQL or Risk Matrix", d: "Use the two tabs below the heading to switch between AQL Sampling and the ISO 14971 Risk Worksheet." },
+        { t: "Step 2 — For AQL Sampling", d: "Enter your Lot Size, pick Inspection Level (General II is standard), and choose your AQL %. Read Sample Size (n), Accept (Ac), and Reject (Re)." },
+        { t: "Step 3 — For ISO 14971 Risk", d: "Type a hazard and harm, choose Pre-Mitigation Severity & Probability, enter your control measure, and choose Post-Mitigation scores." },
+        { t: "Step 4 — Export your risk table", d: "Click 'Add Hazard Row' to plot it on the 5×5 matrix, then click 'Export CSV' to download an Excel-ready file." }
+      ],
+      tip: "Tip: In the AQL calculator, if your sample size is bigger than your lot size, the tool automatically tells you to inspect 100% of the lot."
+    }
+  };
+
+  var gModal = document.getElementById("guide-modal");
+  function openGuide(key) {
+    var g = GUIDES[key];
+    if (!g) return;
+    document.getElementById("guide-kicker").textContent = g.kicker;
+    document.getElementById("guide-title").textContent = g.title;
+    document.getElementById("guide-intro").textContent = g.intro;
+    document.getElementById("guide-tip").textContent = g.tip;
+    document.getElementById("guide-steps").innerHTML = g.steps.map(function(s) {
+      return '<li><span class="guide-step-num">' + s.t + '</span>' + s.d + '</li>';
+    }).join("");
+    gModal.classList.add("open");
+  }
+  function closeGuide() { gModal.classList.remove("open"); }
+
+  document.querySelectorAll(".guide-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      openGuide(btn.getAttribute("data-guide"));
+    });
+  });
+  document.getElementById("guide-close").addEventListener("click", closeGuide);
+  document.getElementById("guide-ok").addEventListener("click", closeGuide);
+  gModal.addEventListener("click", function(e) {
+    if (e.target === gModal) closeGuide();
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && gModal.classList.contains("open")) closeGuide();
+  });
+
+  // Top tool tabs
+  var toolTabs = document.querySelectorAll(".tool-tab");
+  var toolPanels = document.querySelectorAll(".tool-panel");
+  toolTabs.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var target = btn.getAttribute("data-tool");
+      toolTabs.forEach(function(b) {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      toolPanels.forEach(function(p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      document.getElementById("panel-" + target).classList.add("active");
+    });
+  });
+
+  // ==================== 1. READINESS SCORECARD ====================
+  var FRAMEWORKS = {
+    qmsr: {
+      title: "FDA QMSR (21 CFR 820 + ISO 13485:2016)",
+      items: [
+        { id: "q1", domain: "Governance", clause: "ISO 13485 §4.1 / §5.6", weight: 1.2,
+          title: "Quality Manual, Role Matrix & Management Review",
+          audit: "Auditors sample Management Review minutes for required inputs/outputs (complaints, CAPA trends, supplier performance, resource adequacy).",
+          gap: "Formalize Quality Manual QMSR cross-reference and run a documented Management Review with all §5.6 inputs." },
+        { id: "q2", domain: "Doc Control", clause: "ISO 13485 §4.2.4–4.2.5", weight: 1.0,
+          title: "Document & Record Control + Part 11 Traceability",
+          audit: "Investigators check obsolete document retrieval, training linkage on revision, and electronic record audit trails.",
+          gap: "Lock down revision control, obsolete-doc quarantine, and Part 11/Annex 11 electronic signature validation." },
+        { id: "q3", domain: "Design Controls", clause: "ISO 13485 §7.3.2–7.3.3", weight: 1.3,
+          title: "Design & Development Plan and Measurable Inputs",
+          audit: "Inspectors trace intended use and user needs directly to unambiguous, testable engineering and regulatory design inputs.",
+          gap: "Build a formal Design Traceability Matrix linking user needs, inputs, outputs, and V&V protocols." },
+        { id: "q4", domain: "Design Controls", clause: "ISO 13485 §7.3.6–7.3.7", weight: 1.4,
+          title: "Design Verification, Validation & ISO 14971 Linkage",
+          audit: "Sampled V&V reports must use production-equivalent units, pre-approved acceptance criteria, and trace to risk controls.",
+          gap: "Ensure V&V protocols are pre-approved before execution and linked to every ISO 14971 risk control measure." },
+        { id: "q5", domain: "Design Transfer", clause: "ISO 13485 §7.3.8 / DMR", weight: 1.1,
+          title: "Design Transfer & Medical Device File (MDF / DMR)",
+          audit: "Reviewers verify that approved drawings, BOMs, test specs, and labeling in the DMR match what is manufactured.",
+          gap: "Consolidate approved BOMs, work instructions, and inspection specs into a controlled Medical Device File." },
+        { id: "q6", domain: "Suppliers", clause: "ISO 13485 §7.4", weight: 1.2,
+          title: "Critical Supplier Qualification & Quality Agreements",
+          audit: "Inspectors sample Approved Supplier List (ASL), initial audits, change-notification clauses, and incoming inspection records.",
+          gap: "Execute written Quality Agreements with change-notification clauses for all critical Tier-1 suppliers." },
+        { id: "q7", domain: "Production", clause: "ISO 13485 §7.5.6", weight: 1.2,
+          title: "Special Process Validation (IQ / OQ / PQ)",
+          audit: "Processes whose output cannot be 100% verified (sterilization, sealing, welding, automated software) require IQ/OQ/PQ.",
+          gap: "Document IQ/OQ/PQ rationales and statistical sample sizes for all special manufacturing or packaging processes." },
+        { id: "q8", domain: "Traceability", clause: "21 CFR 830 / §7.5.8", weight: 1.0,
+          title: "UDI Assignment, GUDID & Lot/Serial Traceability",
+          audit: "Investigators trace a finished DHR back through component lot numbers and UDI carrier verification.",
+          gap: "Verify UDI barcode grading, GUDID submission accuracy, and end-to-end component lot traceability in DHRs." },
+        { id: "q9", domain: "Calibration", clause: "ISO 13485 §7.6", weight: 0.9,
+          title: "Measurement Equipment Calibration & OOT Impact",
+          audit: "Auditors check NIST/ISO 17025 traceability and look for Out-of-Tolerance (OOT) impact assessments on shipped lots.",
+          gap: "Implement a calibration recall log with mandatory OOT product-impact evaluation workflows." },
+        { id: "q10", domain: "NCR & CAPA", clause: "ISO 13485 §8.3", weight: 1.1,
+          title: "Nonconforming Product Segregation & Concession",
+          audit: "Inspectors review MRB dispositions, rework instructions, and re-verification records to confirm no unapproved releases.",
+          gap: "Enforce physical/electronic quarantine for NCRs and require documented engineering justification for any concession." },
+        { id: "q11", domain: "NCR & CAPA", clause: "ISO 13485 §8.5.2–8.5.3", weight: 1.5,
+          title: "CAPA Root Cause & Statistical Effectiveness Checks",
+          audit: "Top FDA 483 target: CAPAs closed with 'retraining only' or lacking objective effectiveness verification fail immediately.",
+          gap: "Upgrade CAPA forms to require 5-Why/Fishbone root cause and a time-bound quantitative effectiveness check." },
+        { id: "q12", domain: "Post-Market", clause: "21 CFR 803 / §8.2.2–8.2.4", weight: 1.3,
+          title: "Complaint Handling, MDR Reporting & Internal Audits",
+          audit: "Auditors verify 30-day/5-day MDR reportability decisions on every complaint and auditor independence in internal audits.",
+          gap: "Embed a mandatory MDR/vigilance decision tree in every complaint record and complete a full-QMS internal audit." }
+      ]
+    },
+    mdr: {
+      title: "EU MDR (2017/745) Technical Documentation & PMS",
+      items: [
+        { id: "m1", domain: "Annex II Core", clause: "Annex II §1 & Annex VIII", weight: 1.2,
+          title: "Device Description, Basic UDI-DI, EMDN & Rule Rationale",
+          audit: "Notified Bodies reject files where variants, accessories, or Annex VIII classification rationales are ambiguous.",
+          gap: "Draft a structured Device Description covering all configurations, Basic UDI-DI, EMDN code, and Annex VIII justification." },
+        { id: "m2", domain: "Annex II Core", clause: "Annex I & Annex II §4", weight: 1.4,
+          title: "GSPR Checklist with Exact Standard & Document Pointers",
+          audit: "Reviewers verify each applicable GSPR maps to current harmonized standards/state-of-the-art and exact test report IDs.",
+          gap: "Update the GSPR Checklist with exact clause mappings, harmonized standard dates, and controlled document IDs." },
+        { id: "m3", domain: "Risk & Benefit", clause: "Annex I §1–8 / ISO 14971:2019", weight: 1.4,
+          title: "Risk Management Plan, FMEA & Overall Residual Risk",
+          audit: "NBs check that production/PMS data feeds back into risk files and that Benefit-Risk Determination is explicitly justified.",
+          gap: "Complete ISO 14971:2019 Risk Management Report including overall residual risk and benefit-risk acceptability." },
+        { id: "m4", domain: "Verification", clause: "Annex II §6.1", weight: 1.3,
+          title: "Pre-Clinical V&V, Biocompatibility & Shelf-Life Evidence",
+          audit: "Reviewers look for ISO 10993 biological evaluation plans, IEC 60601/62304 reports, and real-time/accelerated aging.",
+          gap: "Compile signed test summaries and biological/software/electrical safety reports with protocol-to-report traceability." },
+        { id: "m5", domain: "Clinical", clause: "Art. 61 & Annex XIV", weight: 1.5,
+          title: "CEP & Clinical Evaluation Report (MEDDEV 2.7/1 rev 4)",
+          audit: "Most common NB deficiency: weak state-of-the-art search, unvalidated equivalence claims, or missing evaluator CVs.",
+          gap: "Engage qualified clinical evaluators to execute a systematic literature appraisal and update the CEP/CER." },
+        { id: "m6", domain: "Clinical", clause: "Annex XIV Part B", weight: 1.2,
+          title: "PMCF Plan & Evaluation Report (or Justification)",
+          audit: "Simply claiming 'no PMCF needed' without clinical data sufficiency justification triggers an immediate NB round-1 question.",
+          gap: "Establish a proactive PMCF Plan with measurable clinical endpoints or a rigorous clinical data-sufficiency rationale." },
+        { id: "m7", domain: "PMS & PSUR", clause: "Art. 83–84 & Annex III", weight: 1.2,
+          title: "Post-Market Surveillance (PMS) Plan",
+          audit: "Auditors check proactive data sources (literature, registries, complaints, trend thresholds) feeding CER and Risk Management.",
+          gap: "Implement an Annex III-compliant PMS Plan defining proactive surveillance channels and signal-detection thresholds." },
+        { id: "m8", domain: "PMS & PSUR", clause: "Art. 85–86 & Art. 88", weight: 1.3,
+          title: "PSUR / PMS Report & Trend Reporting Procedure",
+          audit: "Class IIa requires biennial PSURs; IIb/III require annual PSURs uploaded to EUDAMED with sales volume & benefit-risk updates.",
+          gap: "Build a PSUR template aligned with MDCG 2022-21 covering sales denominators, incident rates, and CAPA summaries." },
+        { id: "m9", domain: "Vigilance", clause: "Art. 87", weight: 1.1,
+          title: "Serious Incident Vigilance & FSCA Timelines",
+          audit: "NBs verify 2-day (public health threat), 10-day (death/serious deterioration), and 15-day (other serious) reporting SOPs.",
+          gap: "Update vigilance SOPs with EU MDR Art. 87 statutory reporting clocks and MIR form workflows." },
+        { id: "m10", domain: "Labeling & EUDAMED", clause: "Annex I §23 & Art. 29–31", weight: 1.1,
+          title: "IFU, Symbology (ISO 15223-1) & EUDAMED Readiness",
+          audit: "Reviewers check UDI carrier placement, eIFU eligibility, translation controls, and residual risk warnings in the IFU.",
+          gap: "Audit all labels and IFUs against Annex I §23 and ISO 15223-1:2021 symbols." },
+        { id: "m11", domain: "Governance", clause: "Art. 15", weight: 1.0,
+          title: "PRRC Appointment & Qualification Evidence",
+          audit: "Auditors verify the Person Responsible for Regulatory Compliance meets Art. 15 degree + experience criteria and job scope.",
+          gap: "Document formal PRRC appointment letter and archive degree/experience verification in HR/QMS records." },
+        { id: "m12", domain: "Supply Chain", clause: "Art. 11–14", weight: 1.0,
+          title: "EC REP Mandate, Importer & Distributor Verification",
+          audit: "Non-EU manufacturers must have an executed EC REP mandate, and importer/distributor verification checks must be defined.",
+          gap: "Execute EU MDR Art. 11 Authorized Representative mandate and update economic operator labeling." }
+      ]
+    },
+    cyber: {
+      title: "FDA Section 524B & SaMD / AI Governance",
+      items: [
+        { id: "c1", domain: "SPDF", clause: "FDA 524B(b)(1) / IEC 81001-5-1", weight: 1.4,
+          title: "Secure Product Development Framework (SPDF)",
+          audit: "FDA RTA checklist requires documented SPDF processes integrated across design, verification, and release—not ad-hoc IT policies.",
+          gap: "Establish an IEC 81001-5-1 aligned SPDF procedure governing threat modeling, secure coding, and release gating." },
+        { id: "c2", domain: "Threat & Risk", clause: "FDA Cyber Guidance §V.A", weight: 1.4,
+          title: "Threat Model Tied to ISO 14971 Security-to-Safety Risk",
+          audit: "Reviewers reject generic IT threat lists; threats must trace to exploitability, clinical impact, and design controls.",
+          gap: "Build a STRIDE/attack-tree threat model explicitly linked to ISO 14971 patient-harm scenarios." },
+        { id: "c3", domain: "SBOM", clause: "FDA 524B(b)(3) / NTIA", weight: 1.5,
+          title: "Machine-Readable SBOM & Vulnerability Triage",
+          audit: "FDA mandates a complete SBOM (SPDX/CycloneDX) plus active CVE/KEV monitoring and risk assessment for every SOUP/library.",
+          gap: "Generate automated SPDX/CycloneDX SBOMs in CI/CD and document CVE disposition rationales before submission." },
+        { id: "c4", domain: "IEC 62304", clause: "IEC 62304 §4.3 & §8.1", weight: 1.3,
+          title: "Software Safety Class (A/B/C) & SOUP Anomaly Review",
+          audit: "Inspectors trace software architecture segregation, unit/integration testing, and SOUP known-anomaly evaluations.",
+          gap: "Document IEC 62304 safety classification, architectural segregation, and formal SOUP anomaly evaluations." },
+        { id: "c5", domain: "Architecture", clause: "FDA Cyber Guidance §V.B", weight: 1.2,
+          title: "Authentication, Cryptography & Least-Privilege Controls",
+          audit: "Reviewers check hardcoded credentials, unencrypted PHI/telemetry, and update-signature verification.",
+          gap: "Enforce cryptographically signed firmware/software updates, TLS 1.2+, and role-based access control." },
+        { id: "c6", domain: "Security V&V", clause: "FDA Cyber Guidance §V.C", weight: 1.3,
+          title: "Penetration Testing & Static/Dynamic Scan Evidence",
+          audit: "Independent pen-test reports, SAST/DAST results, and fuzzing evidence with unresolved high/critical findings closed.",
+          gap: "Execute third-party penetration testing and close or risk-justify all SAST/DAST findings prior to 510(k) filing." },
+        { id: "c7", domain: "Post-Market", clause: "FDA 524B(b)(2)", weight: 1.4,
+          title: "Coordinated Vulnerability Disclosure (CVD) & Patching SLAs",
+          audit: "FDA requires a documented plan to monitor, identify, and deploy validated patches on a defined timeline post-market.",
+          gap: "Publish a CVD policy and define SLA timelines for out-of-cycle security patches vs. routine releases." },
+        { id: "c8", domain: "Labeling", clause: "FDA Cyber Guidance §VI", weight: 1.0,
+          title: "Cybersecurity Labeling, MDS2 & End-of-Support Policy",
+          audit: "Missing network port diagrams, backup/restore instructions, or End-of-Support (EOS) dates trigger submission holds.",
+          gap: "Add a Cybersecurity Appendix (ports, protocols, SBOM access, EOS policy) to the customer IFU/manual." },
+        { id: "c9", domain: "AI / ML", clause: "FDA PCCP Guidance", weight: 1.2,
+          title: "Predetermined Change Control Plan (PCCP) for ML Models",
+          audit: "If retraining models post-market without a new 510(k), a pre-authorized PCCP with modification protocol & guardrails is essential.",
+          gap: "Define model retraining boundaries, data-drift triggers, and validation metrics in an FDA PCCP protocol." },
+        { id: "c10", domain: "AI / ML", clause: "EU AI Act & ISO/IEC 42001", weight: 1.1,
+          title: "EU AI Act High-Risk & ISO/IEC 42001 AI Governance",
+          audit: "EU MDR Class IIa+ AI devices fall under EU AI Act High-Risk rules requiring data governance, bias testing & human oversight.",
+          gap: "Document training/validation dataset provenance, subgroup bias testing, and human-oversight controls." }
+      ]
+    }
+  };
+
+  var scState = { fw: "qmsr", answers: {} };
+
+  function renderScorecard() {
+    var fw = FRAMEWORKS[scState.fw];
+    var qWrap = document.getElementById("sc-questions");
+    document.getElementById("sc-fw-title").textContent = fw.title;
+
+    var html = "";
+    fw.items.forEach(function(item, idx) {
+      var val = scState.answers[item.id];
+      html += '<div class="q-item">' +
+        '<div class="q-meta">' +
+          '<span class="q-clause">' + item.clause + '</span>' +
+          '<span class="q-domain">' + item.domain + ' · Weight ' + item.weight.toFixed(1) + '×</span>' +
+        '</div>' +
+        '<div class="q-title">' + (idx + 1) + '. ' + item.title + '</div>' +
+        '<div class="q-audit"><strong>Auditor check:</strong> ' + item.audit + '</div>' +
+        '<div class="q-options">' +
+          renderOptBtn(item.id, 3, "Audit-Ready", val) +
+          renderOptBtn(item.id, 2, "Draft / Partial", val) +
+          renderOptBtn(item.id, 1, "Ad-Hoc", val) +
+          renderOptBtn(item.id, 0, "Missing", val) +
+        '</div>' +
+      '</div>';
+    });
+    qWrap.innerHTML = html;
+
+    qWrap.querySelectorAll(".opt-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var id = btn.getAttribute("data-id");
+        var score = parseInt(btn.getAttribute("data-score"), 10);
+        scState.answers[id] = score;
+        renderScorecard();
+      });
+    });
+
+    updateScoreSummary();
+  }
+
+  function renderOptBtn(id, score, label, current) {
+    var cls = "opt-btn" + (current === score ? " sel-" + score : "");
+    return '<button class="' + cls + '" data-id="' + id + '" data-score="' + score + '">' + label + '</button>';
+  }
+
+  function updateScoreSummary() {
+    var fw = FRAMEWORKS[scState.fw];
+    var totalW = 0, earnedW = 0, answered = 0;
+    var domains = {};
+    var gaps = [];
+
+    fw.items.forEach(function(item) {
+      if (!domains[item.domain]) domains[item.domain] = { total: 0, earned: 0 };
+      domains[item.domain].total += item.weight * 3;
+
+      var val = scState.answers[item.id];
+      if (typeof val === "number") {
+        answered++;
+        totalW += item.weight * 3;
+        earnedW += item.weight * val;
+        domains[item.domain].earned += item.weight * val;
+        if (val <= 1) {
+          gaps.push({ sev: val === 0 ? "critical" : "mod", clause: item.clause, title: item.title, gap: item.gap });
+        }
+      }
+    });
+
+    var pct = totalW > 0 ? Math.round((earnedW / totalW) * 100) : 0;
+    document.getElementById("sc-pct").textContent = pct + "%";
+    document.getElementById("sc-counts").textContent = answered + " of " + fw.items.length + " controls scored";
+
+    var tierEl = document.getElementById("sc-tier");
+    tierEl.className = "tier-pill ";
+    if (answered === 0) {
+      tierEl.className += "tier-bad";
+      tierEl.textContent = "Awaiting Input";
+    } else if (pct >= 85) {
+      tierEl.className += "tier-good";
+      tierEl.textContent = "Submission / Audit Ready";
+    } else if (pct >= 65) {
+      tierEl.className += "tier-accent";
+      tierEl.textContent = "Targeted Remediation Needed";
+    } else if (pct >= 40) {
+      tierEl.className += "tier-warn";
+      tierEl.textContent = "Elevated Audit Risk";
+    } else {
+      tierEl.className += "tier-bad";
+      tierEl.textContent = "Foundational Build Required";
+    }
+
+    var domHtml = "";
+    Object.keys(domains).forEach(function(d) {
+      var dpct = domains[d].total > 0 ? Math.round((domains[d].earned / domains[d].total) * 100) : 0;
+      domHtml += '<div class="bar-row">' +
+        '<div class="bar-head"><span>' + d + '</span><span class="mono">' + dpct + '%</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + dpct + '%;"></div></div>' +
+      '</div>';
+    });
+    document.getElementById("sc-domains").innerHTML = domHtml;
+
+    var gapEl = document.getElementById("sc-gaps");
+    if (answered === 0) {
+      gapEl.innerHTML = '<div style="font-size:0.82rem; color:var(--muted);">Score controls on the left to generate prioritized remediation actions.</div>';
+    } else if (gaps.length === 0) {
+      gapEl.innerHTML = '<div style="font-size:0.82rem; color:var(--good);">No critical or ad-hoc gaps flagged among scored controls.</div>';
+    } else {
+      var gh = "";
+      gaps.forEach(function(g) {
+        gh += '<div class="gap-item ' + (g.sev === "mod" ? "mod" : "") + '">' +
+          '<strong>' + g.clause + ' — ' + g.title + '</strong>' +
+          '<span>' + g.gap + '</span>' +
+        '</div>';
+      });
+      gapEl.innerHTML = gh;
+    }
+  }
+
+  document.querySelectorAll("#sc-frameworks .pill-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll("#sc-frameworks .pill-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      scState.fw = btn.getAttribute("data-fw");
+      renderScorecard();
+    });
+  });
+
+  document.getElementById("sc-reset").addEventListener("click", function() {
+    var fw = FRAMEWORKS[scState.fw];
+    fw.items.forEach(function(i) { delete scState.answers[i.id]; });
+    renderScorecard();
+    showToast("Scorecard reset for " + fw.title);
+  });
+
+  document.getElementById("sc-print").addEventListener("click", function() {
+    window.print();
+  });
+
+  document.getElementById("sc-copy").addEventListener("click", function() {
+    var fw = FRAMEWORKS[scState.fw];
+    var lines = ["NormiQ Readiness Summary — " + fw.title, "Score: " + document.getElementById("sc-pct").textContent + " (" + document.getElementById("sc-tier").textContent + ")", ""];
+    fw.items.forEach(function(item) {
+      var val = scState.answers[item.id];
+      var lbl = val === 3 ? "Audit-Ready" : val === 2 ? "Draft/Partial" : val === 1 ? "Ad-Hoc" : val === 0 ? "Missing" : "Unscored";
+      lines.push("[" + lbl + "] " + item.clause + " - " + item.title);
+      if (typeof val === "number" && val <= 1) lines.push("   Action: " + item.gap);
+    });
+    var text = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast("Gap summary copied to clipboard.");
+      }).catch(function() { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("Gap summary copied to clipboard."); }
+    catch (e) { showToast("Copy failed — use Print / Save PDF."); }
+    document.body.removeChild(ta);
+  }
+
+  // ==================== 2. EU MDR CLASSIFIER ====================
+  var CLASS_RANK = { "Class I": 1, "Class Is": 1, "Class Im": 1, "Class Ir": 1, "Class IIa": 2, "Class IIb": 3, "Class III": 4 };
+
+  function classifyDevice(inp) {
+    var candidates = [];
+
+    if (inp.nature === "non_invasive") {
+      var nf = inp.niFunc;
+      if (nf === "intact") candidates.push({ cls: "Class I", rank: 1, rule: "Rule 1", why: "Non-invasive device contacting intact skin only or with no direct patient contact (MDCG 2021-24 Rule 1)." });
+      else if (nf === "channel_std") candidates.push({ cls: "Class I", rank: 1, rule: "Rule 2", why: "Non-invasive channeling/storage not connectable to an active Class IIa+ device (Rule 2)." });
+      else if (nf === "channel_active") candidates.push({ cls: "Class IIa", rank: 2, rule: "Rule 2", why: "Channeling/storing liquids or gases connectable to an active Class IIa or higher device (Rule 2)." });
+      else if (nf === "blood_bag") candidates.push({ cls: "Class IIb", rank: 3, rule: "Rule 2", why: "Blood bags and devices channeling blood/body liquids for infusion are Class IIb (Rule 2)." });
+      else if (nf === "modify_filt") candidates.push({ cls: "Class IIa", rank: 2, rule: "Rule 3", why: "Modifies biological/chemical composition via filtration, centrifugation, or gas/heat exchange (Rule 3)." });
+      else if (nf === "modify_infuse") candidates.push({ cls: "Class IIb", rank: 3, rule: "Rule 3", why: "Modifies biological/chemical composition of blood/body liquids intended for infusion/implantation (Rule 3)." });
+      else if (nf === "organ_perf") candidates.push({ cls: "Class III", rank: 4, rule: "Rule 3", why: "Substances/mixtures for transport, perfusion, or storage of organs for transplantation (Rule 3)." });
+      else if (nf === "wound_mech") candidates.push({ cls: "Class I", rank: 1, rule: "Rule 4", why: "Injured skin/mucosa contact acting purely as mechanical barrier, compression, or exudate absorber (Rule 4)." });
+      else if (nf === "wound_micro") candidates.push({ cls: "Class IIa", rank: 2, rule: "Rule 4", why: "Intended principally to manage the micro-environment of injured skin or mucous membrane (Rule 4)." });
+      else if (nf === "wound_dermis") candidates.push({ cls: "Class IIb", rank: 3, rule: "Rule 4", why: "Used for wounds that have breached the dermis and can only heal by secondary intent (Rule 4)." });
+    } else if (inp.nature === "orifice") {
+      if (inp.orSite === "active_conn") {
+        candidates.push({ cls: "Class IIa", rank: 2, rule: "Rule 5", why: "Invasive through a body orifice and intended for connection to an active Class IIa+ device (Rule 5)." });
+      } else if (inp.orDur === "transient") {
+        candidates.push({ cls: "Class I", rank: 1, rule: "Rule 5", why: "Invasive with respect to body orifices (non-surgical) for transient use (< 60 min) (Rule 5)." });
+      } else if (inp.orDur === "short") {
+        var isOen = inp.orSite === "oral_ear_nasal";
+        candidates.push({ cls: isOen ? "Class I" : "Class IIa", rank: isOen ? 1 : 2, rule: "Rule 5", why: isOen ? "Short-term use only in oral cavity, ear canal, or nasal cavity (Rule 5 exception)." : "Short-term body-orifice invasive use (60 min – 30 days) (Rule 5)." });
+      } else {
+        var isOenL = inp.orSite === "oral_ear_nasal";
+        candidates.push({ cls: isOenL ? "Class IIa" : "Class IIb", rank: isOenL ? 2 : 3, rule: "Rule 5", why: isOenL ? "Long-term use in oral cavity, ear canal, or nasal cavity and not liable to be absorbed (Rule 5)." : "Long-term body-orifice invasive use (> 30 days) (Rule 5)." });
+      }
+    } else if (inp.nature === "surgical") {
+      if (inp.suCcs) {
+        var rCcs = inp.suDur === "transient" ? "Rule 6" : inp.suDur === "short" ? "Rule 7" : "Rule 8";
+        candidates.push({ cls: "Class III", rank: 4, rule: rCcs, why: "Direct contact with the heart, central circulatory system (CCS), or central nervous system (CNS) elevates to Class III (" + rCcs + ")." });
+      }
+      if (inp.suDur === "transient") {
+        if (inp.suReusable && !inp.suCcs && !inp.suBio) {
+          candidates.push({ cls: "Class I", rank: 1, rule: "Rule 6", subtype: "Ir", why: "Reusable surgical instrument for transient use (< 60 min) falls under Class Ir (Rule 6)." });
+        } else {
+          candidates.push({ cls: inp.suBio ? "Class IIb" : "Class IIa", rank: inp.suBio ? 3 : 2, rule: "Rule 6", why: inp.suBio ? "Transient surgically invasive device with biological effect, absorption, or drug delivery (Rule 6)." : "Surgically invasive device for transient use (< 60 min) (Rule 6)." });
+        }
+      } else if (inp.suDur === "short") {
+        candidates.push({ cls: inp.suBio ? "Class IIb" : "Class IIa", rank: inp.suBio ? 3 : 2, rule: "Rule 7", why: inp.suBio ? "Short-term surgically invasive device with biological effect, absorption, or medicinal administration (Rule 7)." : "Surgically invasive device for short-term use (60 min – 30 days) (Rule 7)." });
+      } else {
+        if (inp.suHighImpl) {
+          candidates.push({ cls: "Class III", rank: 4, rule: "Rule 8", why: "Active implantable, joint replacement, spinal disc, breast implant, or surgical mesh is Class III (Rule 8)." });
+        } else if (inp.suBio) {
+          candidates.push({ cls: "Class III", rank: 4, rule: "Rule 8", why: "Implantable/long-term surgical device with biological effect, absorption, or medicinal product administration is Class III (Rule 8)." });
+        } else if (inp.suDental) {
+          candidates.push({ cls: "Class IIa", rank: 2, rule: "Rule 8", why: "Implantable/long-term device placed in the teeth (dental filling, crown, brace) is Class IIa (Rule 8)." });
+        } else {
+          candidates.push({ cls: "Class IIb", rank: 3, rule: "Rule 8", why: "Implantable and long-term surgically invasive devices (> 30 days) are Class IIb by default (Rule 8)." });
+        }
+      }
+    } else if (inp.nature === "active") {
+      var af = inp.acFunc;
+      if (af === "ther_std") candidates.push({ cls: "Class IIa", rank: 2, rule: "Rule 9", why: "Active therapeutic device administering or exchanging energy in a non-hazardous way (Rule 9)." });
+      else if (af === "ther_haz") candidates.push({ cls: "Class IIb", rank: 3, rule: "Rule 9", why: "Active therapeutic device administering/exchanging energy in a potentially hazardous way (Rule 9)." });
+      else if (af === "ther_impl_ctrl") candidates.push({ cls: "Class III", rank: 4, rule: "Rule 9", why: "Active device controlling/monitoring an active implantable or emitting ionizing radiation for therapy (Rule 9)." });
+      else if (af === "diag_std") candidates.push({ cls: "Class IIa", rank: 2, rule: "Rule 10", why: "Active device for diagnosis or monitoring of routine physiological processes (Rule 10)." });
+      else if (af === "diag_vital") candidates.push({ cls: "Class IIb", rank: 3, rule: "Rule 10", why: "Monitors vital physiological parameters where variations could result in immediate danger (Rule 10)." });
+      else if (af === "diag_xray") candidates.push({ cls: "Class IIb", rank: 3, rule: "Rule 10 / Rule 17", why: "Active device emitting ionizing radiation or recording X-ray diagnostic images (Rule 10 / Rule 17)." });
+      else if (af === "sub_std") candidates.push({ cls: "Class IIa", rank: 2, rule: "Rule 12", why: "Active device administering or removing medicinal products/substances in a non-hazardous way (Rule 12)." });
+      else if (af === "sub_haz") candidates.push({ cls: "Class IIb", rank: 3, rule: "Rule 12", why: "Active device administering/removing substances in a potentially hazardous way (Rule 12)." });
+      else if (af === "closed_loop") candidates.push({ cls: "Class III", rank: 4, rule: "Rule 22", why: "Active therapeutic device with integrated diagnostic function significantly determining patient management (Rule 22)." });
+      else candidates.push({ cls: "Class I", rank: 1, rule: "Rule 13", why: "All other active devices not covered by Rules 9–12 fall under Rule 13 (Class I)." });
+    } else if (inp.nature === "samd") {
+      var sw = inp.swImpact;
+      if (sw === "death") candidates.push({ cls: "Class III", rank: 4, rule: "Rule 11", why: "SaMD providing information for diagnostic/therapeutic decisions that may cause death or irreversible deterioration (Rule 11 / MDCG 2019-11)." });
+      else if (sw === "serious") candidates.push({ cls: "Class IIb", rank: 3, rule: "Rule 11", why: "SaMD whose decisions may cause serious deterioration or surgical intervention, or monitors vital parameters in immediate danger (Rule 11)." });
+      else if (sw === "standard") candidates.push({ cls: "Class IIa", rank: 2, rule: "Rule 11", why: "SaMD providing information for diagnosis/therapeutic decisions or monitoring physiological processes (Rule 11)." });
+      else candidates.push({ cls: "Class I", rank: 1, rule: "Rule 11", why: "Medical device software not informing diagnostic/therapeutic decisions or physiological monitoring (Rule 11)." });
+    }
+
+    // Cross-cutting special rules
+    if (inp.spR14) candidates.push({ cls: "Class III", rank: 4, rule: "Rule 14", why: "Incorporates an ancillary medicinal product or human blood/plasma derivative (Rule 14)." });
+    if (inp.spR15) {
+      var isImpl15 = inp.nature === "surgical" && inp.suDur === "long";
+      candidates.push({ cls: isImpl15 ? "Class III" : "Class IIb", rank: isImpl15 ? 4 : 3, rule: "Rule 15", why: isImpl15 ? "Implantable or long-term invasive device for contraception/STI prevention (Rule 15)." : "Device used for contraception or prevention of sexually transmitted diseases (Rule 15)." });
+    }
+    if (inp.spR16) {
+      var isInv16 = inp.nature === "orifice" || inp.nature === "surgical";
+      candidates.push({ cls: isInv16 ? "Class IIb" : "Class IIa", rank: isInv16 ? 3 : 2, rule: "Rule 16", why: "Specifically intended for disinfecting, cleaning, rinsing, or sterilizing medical devices (Rule 16)." });
+    }
+    if (inp.spR18) candidates.push({ cls: "Class III", rank: 4, rule: "Rule 18", why: "Manufactured utilizing non-viable human or animal tissues/cells/derivatives beyond intact skin (Rule 18)." });
+    if (inp.spR19) candidates.push({ cls: "Class III", rank: 4, rule: "Rule 19", why: "Incorporates or consists of nanomaterials with medium or high potential for internal exposure (Rule 19)." });
+    if (inp.spR21) candidates.push({ cls: "Class III", rank: 4, rule: "Rule 21", why: "Substance-based device introduced via body orifice or skin and systemically absorbed (Rule 21)." });
+
+    // Implementing Rule 3.5: highest rank wins
+    candidates.sort(function(a, b) { return b.rank - a.rank; });
+    var winner = candidates[0];
+    var finalClass = winner.cls;
+    var suffixes = [];
+    if (finalClass === "Class I") {
+      if (inp.modSterile) suffixes.push("s");
+      if (inp.modMeasuring) suffixes.push("m");
+      if (winner.subtype === "Ir" || (inp.nature === "surgical" && inp.suReusable && inp.suDur === "transient")) suffixes.push("r");
+      if (suffixes.length > 0) finalClass = "Class I" + suffixes.join("");
+    }
+    return { finalClass: finalClass, winner: winner, candidates: candidates, hasSubtype: suffixes.length > 0 };
+  }
+
+  function readClassifierInputs() {
+    return {
+      nature: document.getElementById("clf-nature").value,
+      niFunc: document.getElementById("clf-ni-func").value,
+      orDur: document.getElementById("clf-or-dur").value,
+      orSite: document.getElementById("clf-or-site").value,
+      suDur: document.getElementById("clf-su-dur").value,
+      suCcs: document.getElementById("su-ccs").checked,
+      suReusable: document.getElementById("su-reusable").checked,
+      suBio: document.getElementById("su-bio").checked,
+      suDental: document.getElementById("su-dental").checked,
+      suHighImpl: document.getElementById("su-highimpl").checked,
+      acFunc: document.getElementById("clf-ac-func").value,
+      swImpact: document.getElementById("clf-sw-impact").value,
+      spR14: document.getElementById("sp-r14").checked,
+      spR15: document.getElementById("sp-r15").checked,
+      spR16: document.getElementById("sp-r16").checked,
+      spR18: document.getElementById("sp-r18").checked,
+      spR19: document.getElementById("sp-r19").checked,
+      spR21: document.getElementById("sp-r21").checked,
+      modSterile: document.getElementById("mod-sterile").checked,
+      modMeasuring: document.getElementById("mod-measuring").checked,
+      modConnected: document.getElementById("mod-connected").checked,
+      modAi: document.getElementById("mod-ai").checked
+    };
+  }
+
+  function syncClassifierGroups() {
+    var nat = document.getElementById("clf-nature").value;
+    document.querySelectorAll(".clf-group").forEach(function(g) { g.style.display = "none"; });
+    document.getElementById("clf-grp-" + nat).style.display = "block";
+    renderClassifierResult();
+  }
+
+  function renderClassifierResult() {
+    var inp = readClassifierInputs();
+    var res = classifyDevice(inp);
+    var finalClass = res.finalClass;
+    var winner = res.winner;
+
+    var nbText = "Self-Declaration (No NB)";
+    var route = "Annex II & III Technical Documentation + Art. 19 EU Declaration of Conformity";
+    var psur = "PMS Report (Art. 85) — updated as needed & available on request";
+
+    if (finalClass.indexOf("Class I") === 0 && res.hasSubtype) {
+      nbText = "Notified Body Required (Limited Scope)";
+      route = "Annex IX Ch. I & III or Annex XI Part A (limited to sterility/measuring/reprocessing aspects)";
+    } else if (finalClass === "Class IIa") {
+      nbText = "Notified Body Required";
+      route = "Annex IX (QMS + Tech Doc sampling) OR Annex XI (Product Conformity Verification)";
+      psur = "PSUR (Art. 86) — Mandatory update at least every 2 years";
+    } else if (finalClass === "Class IIb") {
+      nbText = "Notified Body Required";
+      route = "Annex IX (QMS + Representative Tech Doc; every device if implantable) OR Annex X + XI";
+      psur = "PSUR (Art. 86) — Mandatory annual update (submitted via EUDAMED for implantables)";
+    } else if (finalClass === "Class III") {
+      nbText = "Notified Body + Clinical Scrutiny";
+      route = "Annex IX (Full QMS + Device-by-Device Tech Doc Review) OR Annex X + XI (+ Art. 54 Scrutiny if applicable)";
+      psur = "PSUR (Art. 86) — Mandatory annual update & Notified Body EUDAMED review";
+    }
+
+    document.getElementById("clf-class-out").textContent = finalClass;
+    document.getElementById("clf-rule-out").textContent = "Annex VIII, " + winner.rule;
+    document.getElementById("clf-nb-out").textContent = nbText;
+    document.getElementById("clf-rationale").textContent = winner.why;
+    document.getElementById("clf-route").textContent = route;
+    document.getElementById("clf-psur").textContent = psur;
+
+    document.getElementById("clf-trace").innerHTML = res.candidates.map(function(c, idx) {
+      var badge = idx === 0
+        ? '<span style="color:var(--good); font-weight:600;">[GOVERNING]</span> '
+        : '<span style="color:var(--muted);">[Superseded]</span> ';
+      return '<div>' + badge + '<span class="mono" style="color:var(--accent-bright);">' + c.rule + ' (' + c.cls + ')</span> — ' + c.why + '</div>';
+    }).join("");
+
+    var stds = [
+      { code: "ISO 13485:2016", name: "Quality Management System", why: "Baseline QMS for EU MDR Art. 10(9) and FDA QMSR alignment." },
+      { code: "ISO 14971:2019", name: "Risk Management", why: "Mandatory hazard analysis, residual risk & benefit-risk justification." },
+      { code: "IEC 62366-1:2015", name: "Usability Engineering", why: "Use-related risk analysis & summative human factors validation." }
+    ];
+    if (inp.nature === "active" || inp.nature === "samd") {
+      stds.push({ code: "IEC 62304:2006+A1", name: "Medical Device Software Lifecycle", why: "Software safety class (A/B/C), architecture, SOUP & traceability." });
+      if (inp.nature === "active") {
+        stds.push({ code: "IEC 60601-1 / 1-2", name: "Medical Electrical & EMC Safety", why: "Basic safety, essential performance & electromagnetic compatibility." });
+      }
+    }
+    if (inp.nature === "orifice" || inp.nature === "surgical" || (inp.nature === "non_invasive" && inp.niFunc.indexOf("wound") === 0)) {
+      stds.push({ code: "ISO 10993-1", name: "Biological Evaluation", why: "Biocompatibility endpoints by tissue contact & duration." });
+    }
+    if (inp.modSterile) {
+      stds.push({ code: "ISO 11607 / 11135 / 11137", name: "Sterilization & Packaging", why: "Sterile barrier validation and sterilization process IQ/OQ/PQ." });
+    }
+    if (inp.modConnected || inp.nature === "samd") {
+      stds.push({ code: "IEC 81001-5-1 & FDA 524B", name: "Healthcare Software Cybersecurity", why: "SPDF, threat modeling, SBOM (SPDX/CycloneDX) & CVD patching." });
+    }
+    if (inp.modAi) {
+      stds.push({ code: "EU AI Act & ISO/IEC 42001", name: "High-Risk AI & AIMS Governance", why: "Dataset governance, bias testing, human oversight & FDA PCCP." });
+    }
+
+    document.getElementById("clf-standards").innerHTML = stds.map(function(s) {
+      return '<div class="std-card">' +
+        '<div class="std-code">' + s.code + '</div>' +
+        '<div class="std-name">' + s.name + '</div>' +
+        '<div class="std-why">' + s.why + '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  ["clf-nature", "clf-ni-func", "clf-or-dur", "clf-or-site", "clf-su-dur", "clf-ac-func", "clf-sw-impact"].forEach(function(id) {
+    document.getElementById(id).addEventListener("change", function() {
+      if (id === "clf-nature") syncClassifierGroups();
+      else renderClassifierResult();
+    });
+  });
+  ["su-ccs", "su-reusable", "su-bio", "su-dental", "su-highimpl", "sp-r14", "sp-r15", "sp-r16", "sp-r18", "sp-r19", "sp-r21", "mod-sterile", "mod-measuring", "mod-connected", "mod-ai"].forEach(function(id) {
+    document.getElementById(id).addEventListener("change", renderClassifierResult);
+  });
+
+  document.getElementById("clf-copy").addEventListener("click", function() {
+    var cls = document.getElementById("clf-class-out").textContent;
+    var rule = document.getElementById("clf-rule-out").textContent;
+    var rat = document.getElementById("clf-rationale").textContent;
+    var rte = document.getElementById("clf-route").textContent;
+    var txt = "EU MDR Annex II §1.1 Classification Rationale\nEstimated Class: " + cls + "\nGoverning Rule: " + rule + "\nRationale: " + rat + "\nConformity Route: " + rte;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() { showToast("Classification rationale copied."); }).catch(function() { fallbackCopy(txt); });
+    } else { fallbackCopy(txt); }
+  });
+
+  document.querySelectorAll(".preset-clf").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var p = btn.getAttribute("data-preset");
+      ["su-ccs", "su-reusable", "su-bio", "su-dental", "su-highimpl", "sp-r14", "sp-r15", "sp-r16", "sp-r18", "sp-r19", "sp-r21", "mod-sterile", "mod-measuring", "mod-connected", "mod-ai"].forEach(function(id) {
+        document.getElementById(id).checked = false;
+      });
+      if (p === "samd_stroke") {
+        document.getElementById("clf-nature").value = "samd";
+        document.getElementById("clf-sw-impact").value = "death";
+        document.getElementById("mod-connected").checked = true;
+        document.getElementById("mod-ai").checked = true;
+      } else if (p === "catheter") {
+        document.getElementById("clf-nature").value = "surgical";
+        document.getElementById("clf-su-dur").value = "short";
+        document.getElementById("su-ccs").checked = true;
+        document.getElementById("mod-sterile").checked = true;
+      } else if (p === "forceps") {
+        document.getElementById("clf-nature").value = "surgical";
+        document.getElementById("clf-su-dur").value = "transient";
+        document.getElementById("su-reusable").checked = true;
+      } else if (p === "bloodbag") {
+        document.getElementById("clf-nature").value = "non_invasive";
+        document.getElementById("clf-ni-func").value = "blood_bag";
+        document.getElementById("mod-sterile").checked = true;
+      } else if (p === "ab_cement") {
+        document.getElementById("clf-nature").value = "surgical";
+        document.getElementById("clf-su-dur").value = "long";
+        document.getElementById("sp-r14").checked = true;
+        document.getElementById("mod-sterile").checked = true;
+      }
+      syncClassifierGroups();
+    });
+  });
+
+  // ==================== 3. QA/RA CALCULATORS ====================
+  document.querySelectorAll("#calc-subtabs .pill-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll("#calc-subtabs .pill-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      var c = btn.getAttribute("data-calc");
+      document.getElementById("calc-aql").style.display = c === "aql" ? "block" : "none";
+      document.getElementById("calc-risk").style.display = c === "risk" ? "block" : "none";
+    });
+  });
+
+  // 3A: ISO 2859-1 / ANSI/ASQ Z1.4 Exact Tables
+  var AQL_TABLE_1 = [
+    { min: 2, max: 8,         I: "A", II: "A", III: "B", S1: "A", S2: "A", S3: "A", S4: "A" },
+    { min: 9, max: 15,        I: "A", II: "B", III: "C", S1: "A", S2: "A", S3: "A", S4: "A" },
+    { min: 16, max: 25,       I: "B", II: "C", III: "D", S1: "A", S2: "A", S3: "B", S4: "B" },
+    { min: 26, max: 50,       I: "C", II: "D", III: "E", S1: "A", S2: "B", S3: "B", S4: "C" },
+    { min: 51, max: 90,       I: "C", II: "E", III: "F", S1: "B", S2: "B", S3: "C", S4: "C" },
+    { min: 91, max: 150,      I: "D", II: "F", III: "G", S1: "B", S2: "B", S3: "C", S4: "D" },
+    { min: 151, max: 280,     I: "E", II: "G", III: "H", S1: "B", S2: "C", S3: "D", S4: "E" },
+    { min: 281, max: 500,     I: "F", II: "H", III: "J", S1: "B", S2: "C", S3: "D", S4: "E" },
+    { min: 501, max: 1200,    I: "G", II: "J", III: "K", S1: "C", S2: "C", S3: "E", S4: "F" },
+    { min: 1201, max: 3200,   I: "H", II: "K", III: "L", S1: "C", S2: "D", S3: "E", S4: "G" },
+    { min: 3201, max: 10000,  I: "J", II: "L", III: "M", S1: "C", S2: "D", S3: "F", S4: "G" },
+    { min: 10001, max: 35000, I: "K", II: "M", III: "N", S1: "C", S2: "D", S3: "F", S4: "H" },
+    { min: 35001, max: 150000,I: "L", II: "N", III: "P", S1: "D", S2: "E", S3: "G", S4: "J" },
+    { min: 150001, max: 500000,I:"M", II: "P", III: "Q", S1: "D", S2: "E", S3: "G", S4: "J" },
+    { min: 500001, max: 999999999, I: "N", II: "Q", III: "R", S1: "D", S2: "E", S3: "H", S4: "K" }
+  ];
+
+  var AQL_COLS = ["0.065", "0.10", "0.15", "0.25", "0.40", "0.65", "1.0", "1.5", "2.5", "4.0", "6.5"];
+  // D = down arrow, U = up arrow
+  var AQL_TABLE_2A = [
+    { code: "A", n: 2,    plans: ["D","D","D","D","D","D","D","D","D","D",[0,1]] },
+    { code: "B", n: 3,    plans: ["D","D","D","D","D","D","D","D","D",[0,1],"D"] },
+    { code: "C", n: 5,    plans: ["D","D","D","D","D","D","D","D",[0,1],"D","D"] },
+    { code: "D", n: 8,    plans: ["D","D","D","D","D","D","D",[0,1],"D","D",[1,2]] },
+    { code: "E", n: 13,   plans: ["D","D","D","D","D","D",[0,1],"D","D",[1,2],[2,3]] },
+    { code: "F", n: 20,   plans: ["D","D","D","D","D",[0,1],"D","D",[1,2],[2,3],[3,4]] },
+    { code: "G", n: 32,   plans: ["D","D","D","D",[0,1],"D","D",[1,2],[2,3],[3,4],[5,6]] },
+    { code: "H", n: 50,   plans: ["D","D","D",[0,1],"D","D",[1,2],[2,3],[3,4],[5,6],[7,8]] },
+    { code: "J", n: 80,   plans: ["D","D",[0,1],"D","D",[1,2],[2,3],[3,4],[5,6],[7,8],[10,11]] },
+    { code: "K", n: 125,  plans: ["D",[0,1],"D","D",[1,2],[2,3],[3,4],[5,6],[7,8],[10,11],[14,15]] },
+    { code: "L", n: 200,  plans: [[0,1],"D","D",[1,2],[2,3],[3,4],[5,6],[7,8],[10,11],[14,15],[21,22]] },
+    { code: "M", n: 315,  plans: ["D","D",[1,2],[2,3],[3,4],[5,6],[7,8],[10,11],[14,15],[21,22],"U"] },
+    { code: "N", n: 500,  plans: ["D",[1,2],[2,3],[3,4],[5,6],[7,8],[10,11],[14,15],[21,22],"U","U"] },
+    { code: "P", n: 800,  plans: [[1,2],[2,3],[3,4],[5,6],[7,8],[10,11],[14,15],[21,22],"U","U","U"] },
+    { code: "Q", n: 1250, plans: [[2,3],[3,4],[5,6],[7,8],[10,11],[14,15],[21,22],"U","U","U","U"] },
+    { code: "R", n: 2000, plans: [[3,4],[5,6],[7,8],[10,11],[14,15],[21,22],"U","U","U","U","U"] }
+  ];
+
+  function computeAQL() {
+    var lot = parseInt(document.getElementById("aql-lot").value, 10);
+    if (isNaN(lot) || lot < 2) lot = 2;
+    var lvl = document.getElementById("aql-level").value;
+    var aql = document.getElementById("aql-val").value;
+    var colIdx = AQL_COLS.indexOf(aql);
+
+    var row1 = AQL_TABLE_1.find(function(r) { return lot >= r.min && lot <= r.max; }) || AQL_TABLE_1[AQL_TABLE_1.length - 1];
+    var initCode = row1[lvl];
+    var rIdx = AQL_TABLE_2A.findIndex(function(r) { return r.code === initCode; });
+    var effIdx = rIdx;
+    var cell = AQL_TABLE_2A[effIdx].plans[colIdx];
+    var shifted = null;
+
+    if (cell === "D") {
+      while (effIdx < AQL_TABLE_2A.length - 1 && !Array.isArray(AQL_TABLE_2A[effIdx].plans[colIdx])) {
+        effIdx++;
+      }
+      cell = AQL_TABLE_2A[effIdx].plans[colIdx];
+      shifted = "down";
+    } else if (cell === "U") {
+      while (effIdx > 0 && !Array.isArray(AQL_TABLE_2A[effIdx].plans[colIdx])) {
+        effIdx--;
+      }
+      cell = AQL_TABLE_2A[effIdx].plans[colIdx];
+      shifted = "up";
+    }
+
+    var effCode = AQL_TABLE_2A[effIdx].code;
+    var n = AQL_TABLE_2A[effIdx].n;
+    var capped = false;
+    if (n >= lot) {
+      n = lot;
+      capped = true;
+    }
+
+    var ac = cell[0];
+    var re = cell[1];
+
+    document.getElementById("aql-code-out").textContent = shifted ? (initCode + " → " + effCode) : initCode;
+    document.getElementById("aql-n-out").textContent = n;
+    document.getElementById("aql-ac-out").textContent = ac;
+    document.getElementById("aql-re-out").textContent = re;
+
+    var note = "<strong>Sampling Rule (ISO 2859-1 Normal Single Sampling):</strong> Draw <strong>" + n + "</strong> random units from the lot of " + lot.toLocaleString() + ". Accept the lot if defective units ≤ <strong>" + ac + "</strong>; reject/quarantine the lot if defective units ≥ <strong>" + re + "</strong>.";
+    if (shifted === "down") {
+      note += " <br><span style='color:var(--accent-bright);'>Arrow rule applied (↓):</span> Initial code <strong>" + initCode + "</strong> points down at AQL " + aql + "%, so sample size shifts to code <strong>" + effCode + "</strong> (n = " + AQL_TABLE_2A[effIdx].n + ").";
+    } else if (shifted === "up") {
+      note += " <br><span style='color:var(--accent-bright);'>Arrow rule applied (↑):</span> Initial code <strong>" + initCode + "</strong> points up at AQL " + aql + "%, so sample size shifts to code <strong>" + effCode + "</strong> (n = " + AQL_TABLE_2A[effIdx].n + ").";
+    }
+    if (capped) {
+      note += " <br><span style='color:var(--warn);'>100% Inspection Rule:</span> Required sample size (" + AQL_TABLE_2A[effIdx].n + ") equals or exceeds lot size (" + lot + "), so inspect 100% of the lot.";
+    }
+    document.getElementById("aql-note").innerHTML = note;
+  }
+
+  ["aql-lot", "aql-level", "aql-val"].forEach(function(id) {
+    document.getElementById(id).addEventListener("input", computeAQL);
+    document.getElementById(id).addEventListener("change", computeAQL);
+  });
+  document.querySelectorAll(".aql-preset").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.getElementById("aql-lot").value = btn.getAttribute("data-lot");
+      computeAQL();
+    });
+  });
+
+  // 3B: ISO 14971 Risk Matrix
+  var DEFAULT_RISKS = [
+    { hazard: "Software rounding error in bolus dose", harm: "Overdose / systemic toxicity", preS: 5, preP: 3, control: "Inherent fixed-point arithmetic + dual-channel range interlock", postS: 5, postP: 1 },
+    { hazard: "Sterile pouch seal breach during transit", harm: "Post-operative infection", preS: 4, preP: 3, control: "ASTM F88 seal strength validation + ISTA 3A transit IQ/OQ/PQ", postS: 4, postP: 1 },
+    { hazard: "Li-ion battery thermal runaway on charge", harm: "Thermal burn to patient/user", preS: 4, preP: 2, control: "UL 2054 certified cell + NTC thermal cutoff circuit", postS: 4, postP: 1 }
+  ];
+  var riskRows = JSON.parse(JSON.stringify(DEFAULT_RISKS));
+
+  function riskStatus(score) {
+    if (score <= 4) return { label: "Acceptable", cls: "tier-good" };
+    if (score <= 10) return { label: "ALARP / Review", cls: "tier-warn" };
+    return { label: "Unacceptable", cls: "tier-bad" };
+  }
+
+  function renderRiskTool() {
+    // 5x5 Matrix
+    var counts = {};
+    riskRows.forEach(function(r) {
+      var k = r.postS + "-" + r.postP;
+      counts[k] = (counts[k] || 0) + 1;
+    });
+
+    var mHtml = "<tr><th>Prob \\ Sev</th><th>1 Negl.</th><th>2 Minor</th><th>3 Serious</th><th>4 Crit.</th><th>5 Catast.</th></tr>";
+    for (var p = 5; p >= 1; p--) {
+      mHtml += "<tr><th>" + p + "</th>";
+      for (var s = 1; s <= 5; s++) {
+        var sc = s * p;
+        var cls = sc <= 4 ? "cell-low" : sc <= 10 ? "cell-med" : "cell-high";
+        var cnt = counts[s + "-" + p] || 0;
+        mHtml += '<td class="' + cls + '">' + sc + (cnt ? '<span class="cell-count">' + cnt + '</span>' : '') + '</td>';
+      }
+      mHtml += "</tr>";
+    }
+    document.getElementById("rk-matrix").innerHTML = mHtml;
+
+    // Table
+    var tb = document.getElementById("rk-tbody");
+    tb.innerHTML = riskRows.map(function(r, idx) {
+      var preSc = r.preS * r.preP;
+      var postSc = r.postS * r.postP;
+      var st = riskStatus(postSc);
+      return '<tr>' +
+        '<td>' + escapeHtml(r.hazard) + '</td>' +
+        '<td>' + escapeHtml(r.harm) + '</td>' +
+        '<td class="mono">' + r.preS + '×' + r.preP + ' = ' + preSc + '</td>' +
+        '<td>' + escapeHtml(r.control) + '</td>' +
+        '<td class="mono">' + r.postS + '×' + r.postP + ' = ' + postSc + '</td>' +
+        '<td><span class="tier-pill ' + st.cls + '">' + st.label + '</span></td>' +
+        '<td><button class="btn btn-secondary btn-sm rk-del" data-idx="' + idx + '">Remove</button></td>' +
+      '</tr>';
+    }).join("");
+
+    tb.querySelectorAll(".rk-del").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var idx = parseInt(btn.getAttribute("data-idx"), 10);
+        riskRows.splice(idx, 1);
+        renderRiskTool();
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  document.getElementById("rk-add").addEventListener("click", function() {
+    var hz = document.getElementById("rk-hazard").value.trim();
+    var hm = document.getElementById("rk-harm").value.trim();
+    var ct = document.getElementById("rk-control").value.trim();
+    if (!hz || !hm) {
+      showToast("Enter both a Hazard and a Potential Harm.");
+      return;
+    }
+    riskRows.push({
+      hazard: hz,
+      harm: hm,
+      preS: parseInt(document.getElementById("rk-pre-s").value, 10),
+      preP: parseInt(document.getElementById("rk-pre-p").value, 10),
+      control: ct || "Design control / IFU warning",
+      postS: parseInt(document.getElementById("rk-post-s").value, 10),
+      postP: parseInt(document.getElementById("rk-post-p").value, 10)
+    });
+    document.getElementById("rk-hazard").value = "";
+    document.getElementById("rk-harm").value = "";
+    document.getElementById("rk-control").value = "";
+    renderRiskTool();
+    showToast("Hazard added to ISO 14971 worksheet.");
+  });
+
+  document.getElementById("rk-reset").addEventListener("click", function() {
+    riskRows = JSON.parse(JSON.stringify(DEFAULT_RISKS));
+    renderRiskTool();
+    showToast("Sample hazards restored.");
+  });
+
+  document.getElementById("rk-export").addEventListener("click", function() {
+    var csv = ["Hazard,Harm,Pre_S,Pre_P,Pre_Score,Risk_Control,Post_S,Post_P,Post_Score,Residual_Status"];
+    riskRows.forEach(function(r) {
+      var preSc = r.preS * r.preP;
+      var postSc = r.postS * r.postP;
+      var st = riskStatus(postSc).label;
+      csv.push([
+        '"' + r.hazard.replace(/"/g, '""') + '"',
+        '"' + r.harm.replace(/"/g, '""') + '"',
+        r.preS, r.preP, preSc,
+        '"' + r.control.replace(/"/g, '""') + '"',
+        r.postS, r.postP, postSc, st
+      ].join(","));
+    });
+    var blob = new Blob([csv.join("\n")], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "normiq-iso14971-risk-worksheet.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("ISO 14971 CSV exported.");
+  });
+
+  // Soft Gate handlers for Tool 02 (EU MDR Classifier)
+  function applyGateUI() {
+    var gateEl = document.getElementById("clf-gate");
+    var unEl = document.getElementById("clf-unlocked");
+    if (!gateEl || !unEl) return;
+    if (LEAD_USER.unlocked) {
+      gateEl.style.display = "none";
+      unEl.style.display = "block";
+      var badge = document.getElementById("clf-user-badge");
+      if (badge) badge.textContent = "Unlocked for " + LEAD_USER.company;
+      var eAfter = document.getElementById("clf-email-after");
+      if (eAfter && !eAfter.value && LEAD_USER.email) eAfter.value = LEAD_USER.email;
+    } else {
+      gateEl.style.display = "block";
+      unEl.style.display = "none";
+    }
+  }
+
+  function buildClfPayload(emailOverride) {
+    var inp = readClassifierInputs();
+    var res = classifyDevice(inp);
+    return {
+      timestamp: new Date().toISOString(),
+      name: LEAD_USER.name,
+      company: LEAD_USER.company,
+      email: (typeof emailOverride === "string" ? emailOverride : LEAD_USER.email).trim(),
+      tool: "EU MDR Classifier",
+      class_or_score: res.finalClass,
+      rule_or_framework: "Annex VIII, " + res.winner.rule,
+      inputs_summary: "nature=" + inp.nature + (inp.modSterile ? ", sterile" : "") + (inp.modMeasuring ? ", measuring" : "") + (inp.modConnected ? ", connected" : "") + (inp.modAi ? ", AI/ML" : ""),
+      rationale_or_details: res.winner.why + " | Route: " + document.getElementById("clf-route").textContent + " | PSUR: " + document.getElementById("clf-psur").textContent
+    };
+  }
+
+  document.getElementById("gate-submit").addEventListener("click", function() {
+    var nm = document.getElementById("gate-name").value.trim();
+    var co = document.getElementById("gate-company").value.trim();
+    var em = document.getElementById("gate-email").value.trim();
+    var ok = document.getElementById("gate-consent").checked;
+    if (!nm || !co) {
+      showToast("Please enter your name and company/product name.");
+      return;
+    }
+    if (!ok) {
+      showToast("Please check the consent box to continue.");
+      return;
+    }
+    LEAD_USER = { unlocked: true, name: nm, company: co, email: em };
+    try { sessionStorage.setItem("normiq_lead_user", JSON.stringify(LEAD_USER)); } catch (e) {}
+    applyGateUI();
+    sendLeadEvent(buildClfPayload(em));
+    showToast(em ? "Unlocked! Rationale logged & email queued." : "Classification result unlocked.");
+  });
+
+  document.getElementById("clf-send-email").addEventListener("click", function() {
+    var em = document.getElementById("clf-email-after").value.trim();
+    if (!em || em.indexOf("@") === -1) {
+      showToast("Enter a valid email address first.");
+      return;
+    }
+    LEAD_USER.email = em;
+    try { sessionStorage.setItem("normiq_lead_user", JSON.stringify(LEAD_USER)); } catch (e) {}
+    sendLeadEvent(buildClfPayload(em));
+    showToast("Updated rationale sent to " + em + ".");
+  });
+
+  // Optional logger for Tool 03 AQL Calculator (always free/ungated)
+  document.getElementById("aql-save-log").addEventListener("click", function() {
+    var nm = document.getElementById("aql-opt-name").value.trim() || LEAD_USER.name || "";
+    var co = document.getElementById("aql-opt-company").value.trim() || LEAD_USER.company || "";
+    var lot = document.getElementById("aql-lot").value;
+    var lvl = document.getElementById("aql-level").value;
+    var aql = document.getElementById("aql-val").value;
+    var code = document.getElementById("aql-code-out").textContent;
+    var n = document.getElementById("aql-n-out").textContent;
+    var ac = document.getElementById("aql-ac-out").textContent;
+    var re = document.getElementById("aql-re-out").textContent;
+    sendLeadEvent({
+      timestamp: new Date().toISOString(),
+      name: nm,
+      company: co,
+      email: LEAD_USER.email || "",
+      tool: "AQL Calculator",
+      class_or_score: "n=" + n + ", Ac=" + ac + ", Re=" + re,
+      rule_or_framework: "ISO 2859-1 Level " + lvl + " / AQL " + aql + "%",
+      inputs_summary: "Lot=" + lot + ", Code=" + code,
+      rationale_or_details: "Optional AQL log from free calculator"
+    });
+    showToast("Sample plan logged. Thank you!");
+  });
+
+  // Initial render
+  applyGateUI();
+  renderScorecard();
+  syncClassifierGroups();
+  computeAQL();
+  renderRiskTool();
+})();
+</script>
+</body>
+</html>
